@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import argparse
 from pathlib import Path
+import sys
 import threading
 import webbrowser
 
@@ -71,6 +72,8 @@ app = Starlette(debug=False, routes=routes)
 
 
 def main() -> None:
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8", errors="replace")
     parser = argparse.ArgumentParser(description="AI 辅助学习统计建模与教学护栏评估原型服务端")
     parser.add_argument("--host", default="127.0.0.1", help="监听地址")
     parser.add_argument("--port", type=int, default=8501, help="监听端口")

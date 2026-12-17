@@ -57,13 +57,12 @@
         <div class="kicker">EMPIRICAL STUDY · STATISTICAL ANALYSIS &amp; MODELING (2026)</div>
         <h1>AI 辅助学习的“拐杖效应”：统计建模、因果推断与教学护栏评估</h1>
         <p class="lead">
-          生成式人工智能显著提高了学生在课堂练习阶段的即时得分，但这一短期增益是否真正转化为撤除工具后的独立解题能力，抑或诱发了认知卸载与“能力错觉”？
-          本项目基于高中数学课堂随机对照实验数据，运用 R 统计分析体系（数据清洗与多重插补、双因素方差分析、多层线性混合效应模型、逻辑回归优势比估计与贝叶斯网络），定量评估无护栏 AI 的学习影响，并构建面向教学实践的护栏决策仿真原型。
+          学生在数学练习中使用通用 AI 往往能快速提高当堂正确率，但撤除工具后的独立考试成绩却可能低于未用 AI 的对照组——这种“用时提分、离手回落”的现象即<strong>“拐杖效应”</strong>；而限制 AI 不直接给答案、改为分步引导的机制称为<strong>“教学护栏”</strong>。本项目基于高中数学课堂随机对照实验数据，综合运用 R 统计建模体系（数据清洗与多重插补、双因素方差分析、多层线性混合效应模型、逻辑回归优势比估计与贝叶斯网络），定量检验两类 AI 使用方式对真实学习的影响，并构建面向教学实践的评估原型。
         </p>
         <div class="meta-strip" id="overview-meta"></div>
       </div>
 
-      <!-- 面向初次阅读者的实验背景与三组对照速览 -->
+      <!-- 实验流程与三组对照设定 -->
       <div class="design-primer">
         <div class="primer-col">
           <div class="primer-heading">单场数学课实验流程（每位学生参与 4 轮，分别对应不同知识点）</div>
@@ -139,7 +138,7 @@
       </div>
 
       <div class="guide-note">
-        <strong>阅读导引：</strong>原始数据包含 44 个普通班（<code>Honors = 0</code>，839 人）和 6 个重点班（<code>Honors = 1</code>，104 人）；因重点班基础明显偏高，主分析聚焦普通班，重点班用于跨群体对照。核心衍生指标含义：<strong>AI 拐杖落差 = Part 2 练习得分 − Part 3 独立考分</strong>（正值越大，离开 AI 掉分越重）；<strong>能力错觉指数 = 自评表现标准分 − 实考得分标准分</strong>（正值越大，高估自身水平越明显）。
+        <strong>样本与指标说明：</strong>原始数据包含 44 个普通班（<code>Honors = 0</code>，839 人）和 6 个重点班（<code>Honors = 1</code>，104 人）；因重点班基础明显偏高，主分析聚焦普通班，重点班用于跨群体对照。核心衍生指标含义：<strong>AI 拐杖落差 = Part 2 练习得分 − Part 3 独立考分</strong>（正值越大，离开 AI 掉分越重）；<strong>能力错觉指数 = 自评表现标准分 − 实考得分标准分</strong>（正值越大，高估自身水平越明显）。
       </div>
 
       <div class="control-bar">
@@ -380,7 +379,7 @@
 
       <div id="inf-anova" class="subtab-pane">
         <div class="guide-note">
-          <strong>读图说明：</strong>单因素 ANOVA 检验三组平均得分是否存在整体差异，Tukey HSD 进一步判断哪两组之间的差距达到统计显著；双因素 ANOVA 引入“AI 分组 × 既往 GPA 层次”交互项，用于回答<strong>“无护栏 AI 带来的掉分，对基础好与基础弱的学生是否一样明显”</strong>。
+          <strong>分析目的说明：</strong>单因素 ANOVA 检验三组平均得分是否存在整体差异，Tukey HSD 进一步判断哪两组之间的差距达到统计显著；双因素 ANOVA 引入“AI 分组 × 既往 GPA 层次”交互项，用于回答<strong>“无护栏 AI 带来的掉分，对基础好与基础弱的学生是否一样明显”</strong>。
         </div>
         <div class="control-bar" style="padding:12px 18px;">
           <div class="control-group" style="flex-direction:row;align-items:center;gap:12px;">
@@ -550,7 +549,7 @@
 
       <div id="clf-thresh" class="subtab-pane">
         <div class="guide-note">
-          <strong>阈值怎么调？</strong>模型对每位学生输出一个 0~1 的“考砸高危概率”，默认超过 0.50 才发出预警。调低阈值可多抓出潜在掉队学生（减少漏报 FN、提高召回率），但会略增误报；<strong>约登最优阈值（0.47）</strong>是在“召回率 + 特异度 − 1”最大处取得的平衡点。
+          <strong>分类阈值与约登最优值说明：</strong>模型对每位学生输出一个 0~1 的“考砸高危概率”，默认超过 0.50 才发出预警。调低阈值可多抓出潜在掉队学生（减少漏报 FN、提高召回率），但会略增误报；<strong>约登最优阈值（0.47）</strong>是在“召回率 + 特异度 − 1”最大处取得的平衡点。
         </div>
         <div class="control-bar" style="justify-content:space-between;">
           <div style="flex:1;min-width:300px;max-width:680px;">
@@ -619,7 +618,7 @@
 
       <div id="clf-bn" class="subtab-pane">
         <div class="guide-note">
-          <strong>如何看懂贝叶斯因果网络？</strong>图中每个节点代表一项学生特征或学习结果，箭头表示变量之间的因果或统计依赖方向，线上 <code>s = 0.89</code> 代表 200 次重抽样中该连接稳定出现的比例（越接近 1 越可靠）。拖动下方三个条件选项，即可查询“已知某类学生的背景与 Part 2 练习表现时，他在撤除 AI 闭卷考试中考砸的概率”。
+          <strong>网络结构与查询说明：</strong>图中每个节点代表一项学生特征或学习结果，箭头表示变量之间的因果或统计依赖方向，线上 <code>s = 0.89</code> 代表 200 次重抽样中该连接稳定出现的比例（越接近 1 越可靠）。调节下方三个条件选项，即可查询“已知某类学生的背景与 Part 2 练习表现时，他在撤除 AI 闭卷考试中考砸的概率”。
         </div>
         <div class="figure-card">
           <div class="figure-header">

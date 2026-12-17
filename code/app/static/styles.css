@@ -259,7 +259,7 @@ body {
   font-weight: 600;
 }
 
-/* 实验设计速览条（零背景读者 10 秒看懂 Part 1/2/3 与三组设定） */
+/* 实验流程与三组对照说明 */
 .design-primer {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -361,7 +361,7 @@ body {
   font-weight: 600;
 }
 
-/* 轻量通俗导读条（解释术语与分析逻辑） */
+/* 模块说明条 */
 .guide-note {
   background: #f6f5f0;
   border: 1px solid #e7e5dd;
