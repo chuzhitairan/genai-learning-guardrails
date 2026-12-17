@@ -350,7 +350,7 @@
         label: "多层混合效应模型 (LMM)",
         value: `R² = ${(lmm.r2_conditional * 100).toFixed(1)}%`,
         cls: "is-accent",
-        note: `学生+班级 ICC = ${lmm.icc_total_pct.toFixed(1)}%，AIC 较基准 OLS 降低 193.3`,
+        note: `学生个体+班级差异占残差 18.7%（ICC），AIC 较基准降低 193.3`,
       },
       {
         label: "高危预警 AUC（课前 / 课中）",
@@ -389,7 +389,7 @@
           line: { color: "#ffffff", width: 2 },
         },
         hovertemplate: `<b>${ARM_SHORT[idx]}</b><br>%{text}<br>平均得分率: %{y:.1f}%<extra></extra>`,
-        text: ["Phase 2 辅助练习", "Phase 3 独立考试"],
+        text: ["Part 2 分组练习", "Part 3 撤 AI 闭卷考试"],
       };
     });
 
@@ -475,7 +475,7 @@
         xaxis: {
           range: [-0.72, 2.12],
           tickvals: [0, 1],
-          ticktext: ["Phase 2：辅助练习阶段", "Phase 3：撤 AI 独立考试"],
+          ticktext: ["Part 2：分组练习阶段", "Part 3：撤 AI 闭卷考试"],
           tickfont: { size: 12.5, color: PALETTE.ink },
           showgrid: false,
         },
@@ -1680,7 +1680,7 @@
     const clf = STATE.boot.artifacts.clf;
     const sp = clf.split_info;
     document.getElementById("clf-header-sub").textContent =
-      `按学生 ID 80/20 防泄露切分（训练集 ${sp.train_obs.toLocaleString()} 条 / ${sp.train_students} 人，独立测试集 ${sp.test_obs} 条 / ${sp.test_students} 人，高危占比 ${sp.test_high_risk_rate.toFixed(1)}%），评估 6 大分类器与贝叶斯因果网络。`;
+      `目标：预测学生撤除 AI 后独立闭卷考砸的风险。因实验数学题偏难，普通班闭卷均分仅 30.9%（中位数 25%），故以得分率低于 30%（Part3Tot < 0.30）作为“未达标高危”标准。按学生 ID 80/20 防泄露切分：训练集 ${sp.train_obs.toLocaleString()} 条（${sp.train_students} 人），独立测试集 ${sp.test_obs} 条（${sp.test_students} 人，高危占比 ${sp.test_high_risk_rate.toFixed(1)}%）。`;
 
     // Table 5.1: 分类模型对比表
     renderTable(
@@ -1862,10 +1862,11 @@
     const cf = clf.confounding_demo;
     document.getElementById("confounding-callout").innerHTML = `
       <div class="callout callout-warn" style="margin-top:0;">
-        <div class="callout-title">分层随机化与辛普森悖论实证：为何必须控制教师固定效应？</div>
+        <div class="callout-title">为什么必须扣除“教师差异”？（分层随机化与辛普森悖论）</div>
         <p style="margin:0;">
-          本实验采用<b>教师内整群随机分组</b>。若忽略教师层级的分层结构直接计算粗优势比，无护栏 GPT 对高危风险的粗 OR 仅为 <b>${cf.unadjusted_gptbase_or.toFixed(3)}</b>（p = ${cf.unadjusted_gptbase_p.toFixed(3)}），负面危害被生源差异彻底掩盖；
-          当模型正确控制教师、阅卷人、年级与场次固定效应后，无护栏 GPT 风险上升方向立即恢复（基线实验组 OR = <b>1.403</b>，p = 0.0435；纳入完整协变量后 OR = <b>${cf.adjusted_gptbase_or.toFixed(3)}</b>），而带护栏 Tutor 保持中性（OR = <b>${cf.adjusted_gpttutor_or.toFixed(3)}</b>）。
+          本实验并非把学生逐个抽签分组，而是<strong>在每位老师所带的几个班里按班分组</strong>；不同老师教的班级原本基础就有差距。
+          如果跨老师混在一起直接算粗风险比，无护栏 GPT 的高危优势比 OR 仅为 <b>${cf.unadjusted_gptbase_or.toFixed(3)}</b>（p = ${cf.unadjusted_gptbase_p.toFixed(3)}），仿佛毫无风险——这正是典型的<strong>辛普森悖论</strong>（生源差异掩盖了真实效应）。
+          当模型正确扣除教师、阅卷人、年级与场次差异后，无护栏 GPT 推高挂科风险的方向立刻显现（标准实验控制下 OR = <b>1.403</b>，p = 0.0435；加入完整学生协变量后 OR = <b>${cf.adjusted_gptbase_or.toFixed(3)}</b>），而带护栏 Tutor 保持中性（OR = <b>${cf.adjusted_gpttutor_or.toFixed(3)}</b>）。
         </p>
       </div>
     `;
@@ -2217,7 +2218,7 @@
       [
         {
           type: "bar",
-          name: "Phase 2 辅助练习",
+          name: "Part 2 分组练习",
           x: xArms,
           y: yP2,
           marker: { color: "#94a3b8" },
@@ -2229,7 +2230,7 @@
         },
         {
           type: "bar",
-          name: "Phase 3 独立考试 (含 95% CI)",
+          name: "Part 3 闭卷考试 (含 95% CI)",
           x: xArms,
           y: yP3,
           error_y: {

@@ -63,6 +63,40 @@
         <div class="meta-strip" id="overview-meta"></div>
       </div>
 
+      <!-- 面向初次阅读者的实验背景与三组对照速览 -->
+      <div class="design-primer">
+        <div class="primer-col">
+          <div class="primer-heading">单场数学课实验流程（每位学生参与 4 轮，分别对应不同知识点）</div>
+          <div class="phase-flow">
+            <div class="phase-box">
+              <div class="phase-tag">PART 1</div>
+              <div class="phase-name">统一课堂讲授</div>
+              <div class="phase-desc">教师讲解当节新知识点，三组教学内容完全一致</div>
+            </div>
+            <div class="phase-arrow">→</div>
+            <div class="phase-box">
+              <div class="phase-tag">PART 2</div>
+              <div class="phase-name">分组练习（干预）</div>
+              <div class="phase-desc">按班随机分组，在无 AI 或指定 AI 辅助下做练习</div>
+            </div>
+            <div class="phase-arrow">→</div>
+            <div class="phase-box">
+              <div class="phase-tag">PART 3</div>
+              <div class="phase-name">撤 AI 闭卷测验</div>
+              <div class="phase-desc">收回全部工具与资料，独立作答同难度新题检验掌握度</div>
+            </div>
+          </div>
+        </div>
+        <div class="primer-col">
+          <div class="primer-heading">三组随机对照设定（在每位教师所带班级内整群分组）</div>
+          <div class="arm-list">
+            <div class="arm-item"><span class="arm-dot" style="background:var(--npg-control);"></span><span><strong>无 AI 对照组 (Control)：</strong>练习时仅看纸质教材与笔记，不使用 AI。</span></div>
+            <div class="arm-item"><span class="arm-dot" style="background:var(--npg-base);"></span><span><strong>无护栏 AI (GPT Base)：</strong>练习时自由使用原版 ChatGPT，可直接要答案。</span></div>
+            <div class="arm-item"><span class="arm-dot" style="background:var(--npg-tutor);"></span><span><strong>带护栏 AI (GPT Tutor)：</strong>内置教学约束，禁止直接给答案，仅分步引导。</span></div>
+          </div>
+        </div>
+      </div>
+
       <div class="kpi-strip" id="overview-kpis"></div>
 
       <div class="grid-2-wide-left">
@@ -70,7 +104,7 @@
           <div class="figure-header">
             <div class="figure-num">Figure 1.1</div>
             <h3 class="figure-title">练习阶段增益与撤除 AI 后的成绩落差</h3>
-            <p class="figure-subtitle">三组学生在辅助练习（Phase 2）与撤除 AI 独立考试（Phase 3）中的平均得分率变化</p>
+            <p class="figure-subtitle">三组学生在分组练习（Part 2）与撤除 AI 独立闭卷考试（Part 3）中的平均得分率变化（Part 1 为三组相同的统一授课）</p>
           </div>
           <div id="plot-ov-slope" class="plot-box"></div>
           <div class="figure-footer">
@@ -102,6 +136,10 @@
         <div class="kicker">SECTION 02 · EXPLORATORY DATA ANALYSIS</div>
         <h2>数据探索与多维可视化分析</h2>
         <p>交互式筛选实验样本范围、年级与场次，探索三组得分分布特征、不同学业基础学生的异质性分化以及多变量相关性结构。</p>
+      </div>
+
+      <div class="guide-note">
+        <strong>阅读导引：</strong>原始数据包含 44 个普通班（<code>Honors = 0</code>，839 人）和 6 个重点班（<code>Honors = 1</code>，104 人）；因重点班基础明显偏高，主分析聚焦普通班，重点班用于跨群体对照。核心衍生指标含义：<strong>AI 拐杖落差 = Part 2 练习得分 − Part 3 独立考分</strong>（正值越大，离开 AI 掉分越重）；<strong>能力错觉指数 = 自评表现标准分 − 实考得分标准分</strong>（正值越大，高估自身水平越明显）。
       </div>
 
       <div class="control-bar">
@@ -261,6 +299,9 @@
       </div>
 
       <div id="inf-prep" class="subtab-pane active">
+        <div class="guide-note">
+          <strong>清洗逻辑说明：</strong>课后主观问卷由学生纸质填写后人工录入，包含拼写笔误（如 <code>A litttle</code>）和用短横线 <code>-</code> 代替空值的情况。清洗后对缺失的既往 GPA 采用 <code>mice</code> 预测均值匹配插补（KS 检验 <em>p</em> = 1.000 说明插补前后分布几乎完全重合）；对自报日均学习 13 小时等极端值采用 1.5×IQR 缩尾（上限设为 6 小时），既避免异常点拉偏回归斜率，又保留全部学生样本。
+        </div>
         <div class="table-wrap">
           <div class="table-caption">
             <div class="table-num">Table 3.1</div>
@@ -304,6 +345,9 @@
       </div>
 
       <div id="inf-tests" class="subtab-pane">
+        <div class="guide-note">
+          <strong>检验目的说明：</strong>随机化平衡检验用于确认“开课分组前，三组学生的基础条件原本是否接近”——核心变量既往 GPA 与性别均衡，而家长学历等因整群分组产生的轻微差异在后续回归中均作为协变量加以控制。由于考试得分被截断在 [0, 1] 区间、略偏离严格正态分布，两两比较同时提供参数（Welch <em>t</em> 检验）与非参数（Wilcoxon 秩和检验）结果互相印证。
+        </div>
         <div class="table-wrap">
           <div class="table-caption">
             <div class="table-num">Table 3.3</div>
@@ -335,6 +379,9 @@
       </div>
 
       <div id="inf-anova" class="subtab-pane">
+        <div class="guide-note">
+          <strong>读图说明：</strong>单因素 ANOVA 检验三组平均得分是否存在整体差异，Tukey HSD 进一步判断哪两组之间的差距达到统计显著；双因素 ANOVA 引入“AI 分组 × 既往 GPA 层次”交互项，用于回答<strong>“无护栏 AI 带来的掉分，对基础好与基础弱的学生是否一样明显”</strong>。
+        </div>
         <div class="control-bar" style="padding:12px 18px;">
           <div class="control-group" style="flex-direction:row;align-items:center;gap:12px;">
             <span class="control-label" style="margin:0;">选择方差分析模型：</span>
@@ -377,7 +424,7 @@
       <div class="section-header">
         <div class="kicker">SECTION 04 · REGRESSION &amp; MIXED-EFFECTS MODELING</div>
         <h2>回归模型递进比较、混合效应（LMM）与诊断检验</h2>
-        <p>采用按学生 ID 分组的 5 折交叉验证防泄露框架，由固定效应基准 OLS（R1）逐步扩展至 AIC 变量选择、二次多项式与双层随机截距混合效应模型（R5），并对模型假设进行诊断检验。</p>
+        <p>由固定效应基准 OLS（R1）逐步扩展至协变量筛选（R2–R3）、二次非线性与交互项（R4）以及双层混合效应模型（R5）。因同一名学生最多参加 4 场实验、同班同学共享课堂环境，R5 将“学生个人差异”与“班级环境差异”拆为随机截距（ICC = 18.7%）；为防止同一学生跨场次泄露，所有 5 折交叉验证均按学生 ID 整体分组。</p>
       </div>
 
       <div class="subtabs" data-group="reg">
@@ -469,7 +516,7 @@
       <div class="section-header">
         <div class="kicker">SECTION 05 · CLASSIFICATION, ODDS RATIOS &amp; BAYESIAN NETWORK</div>
         <h2>高危分类预警、优势比（OR）与贝叶斯因果网络</h2>
-        <p id="clf-header-sub">按学生 ID 80/20 防泄露切分，预警撤 AI 后独立考试未达标高危学生（Part3Tot &lt; 0.30），并通过贝叶斯因果图（bnlearn）揭示练习虚假高分陷阱。</p>
+        <p id="clf-header-sub">预测学生撤除 AI 后闭卷考砸（未达标高危）的风险。因实验数学题难度较高，普通班闭卷均分仅 30.9%（中位数 25%），故以 <code>Part3Tot &lt; 0.30</code>（得分率低于 30%）作为未达标高危界定，使正负样本均衡（高危占比 54.4%）。</p>
       </div>
 
       <div class="subtabs" data-group="clf">
@@ -502,6 +549,9 @@
       </div>
 
       <div id="clf-thresh" class="subtab-pane">
+        <div class="guide-note">
+          <strong>阈值怎么调？</strong>模型对每位学生输出一个 0~1 的“考砸高危概率”，默认超过 0.50 才发出预警。调低阈值可多抓出潜在掉队学生（减少漏报 FN、提高召回率），但会略增误报；<strong>约登最优阈值（0.47）</strong>是在“召回率 + 特异度 − 1”最大处取得的平衡点。
+        </div>
         <div class="control-bar" style="justify-content:space-between;">
           <div style="flex:1;min-width:300px;max-width:680px;">
             <div class="slider-top">
@@ -568,6 +618,9 @@
       </div>
 
       <div id="clf-bn" class="subtab-pane">
+        <div class="guide-note">
+          <strong>如何看懂贝叶斯因果网络？</strong>图中每个节点代表一项学生特征或学习结果，箭头表示变量之间的因果或统计依赖方向，线上 <code>s = 0.89</code> 代表 200 次重抽样中该连接稳定出现的比例（越接近 1 越可靠）。拖动下方三个条件选项，即可查询“已知某类学生的背景与 Part 2 练习表现时，他在撤除 AI 闭卷考试中考砸的概率”。
+        </div>
         <div class="figure-card">
           <div class="figure-header">
             <div class="figure-num">Figure 5.5</div>
@@ -633,28 +686,33 @@
           <h3>学生画像参数配置</h3>
 
           <div class="slider-field">
-            <div class="slider-top"><label for="sim-gpa">既往 GPA（折算 0.45 ~ 0.98）</label><span class="slider-val" id="val-gpa">0.82</span></div>
+            <div class="slider-top"><label for="sim-gpa">既往数学 GPA（0.45 ~ 0.98）</label><span class="slider-val" id="val-gpa">0.82</span></div>
             <input type="range" id="sim-gpa" class="academic-range" min="0.45" max="0.98" step="0.01" value="0.82" />
+            <div class="slider-hint">按百分制折算：0.82 约等于 82 分（样本中等水平）</div>
           </div>
 
           <div class="slider-field">
             <div class="slider-top"><label for="sim-hw">数学作业完成度（1 ~ 4 档）</label><span class="slider-val" id="val-hw">3</span></div>
             <input type="range" id="sim-hw" class="academic-range" min="1" max="4" step="1" value="3" />
+            <div class="slider-hint">1 = 几乎不做 · 2 = 部分 · 3 = 大部分 · 4 = 全部完成</div>
           </div>
 
           <div class="slider-field">
             <div class="slider-top"><label for="sim-study">工作日日均学习时长（小时）</label><span class="slider-val" id="val-study">2.0</span></div>
             <input type="range" id="sim-study" class="academic-range" min="0" max="6" step="0.5" value="2.0" />
+            <div class="slider-hint">课外日均自习小时数（已按 6 小时上限缩尾）</div>
           </div>
 
           <div class="slider-field">
             <div class="slider-top"><label for="sim-enjoy">数学课堂喜爱度（0 ~ 4 分）</label><span class="slider-val" id="val-enjoy">2</span></div>
             <input type="range" id="sim-enjoy" class="academic-range" min="0" max="4" step="1" value="2" />
+            <div class="slider-hint">0 = 非常不喜欢 · 2 = 一般 · 4 = 非常喜欢</div>
           </div>
 
           <div class="slider-field">
-            <div class="slider-top"><label for="sim-edu">家长受教育程度（0 ~ 8，7 = 本科）</label><span class="slider-val" id="val-edu">7</span></div>
+            <div class="slider-top"><label for="sim-edu">家长受教育程度（0 ~ 8 档）</label><span class="slider-val" id="val-edu">7</span></div>
             <input type="range" id="sim-edu" class="academic-range" min="0" max="8" step="1" value="7" />
+            <div class="slider-hint">0 = 未受教育 · 5 = 高中 · 7 = 本科 · 8 = 研究生</div>
           </div>
 
           <div class="control-group" style="margin-top:14px;">
