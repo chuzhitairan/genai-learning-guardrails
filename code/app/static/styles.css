@@ -1,7 +1,5 @@
 /* ==========================================================================
-   Academic Editorial Design System
-   Inspired by Our World in Data, Distill.pub, and LaTeX Booktabs
-   Zero Emoji · Restrained NPG Palette · Typography-First
+   Editorial Stylesheet for Statistical Analysis & Modeling Prototype
    ========================================================================== */
 
 :root {
@@ -59,14 +57,14 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* 顶部极简 3px 学术刊头色条 */
+/* 顶部刊头细色条 */
 .top-accent-bar {
   height: 3px;
   background: var(--accent-oxford);
   width: 100%;
 }
 
-/* 吸顶顶部导航栏（OWID 极简出版风格） */
+/* 吸顶导航栏 */
 .site-header {
   position: sticky;
   top: 0;
@@ -283,7 +281,7 @@ body {
   max-width: 920px;
 }
 
-/* 极简无框指标带（KPI Strip） */
+/* 核心指标带 */
 .kpi-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -404,7 +402,7 @@ body {
   margin-bottom: 28px;
 }
 
-/* OWID 风格 Figure Card（出版级图卡） */
+/* 图表卡片容器 */
 .figure-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
@@ -641,7 +639,7 @@ table.academic-table tbody tr.row-highlight td {
   color: var(--npg-base);
 }
 
-/* 控件栏（Shadcn / OWID 极简控件，彻底消除大红控件） */
+/* 交互控件栏 */
 .control-bar {
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
@@ -852,7 +850,7 @@ input[type="range"].academic-range::-webkit-slider-thumb:hover {
   display: block;
 }
 
-/* 底部极简学术页脚 */
+/* 底部页脚 */
 .site-footer {
   border-top: 1px solid var(--border-light);
   background: var(--bg-surface);

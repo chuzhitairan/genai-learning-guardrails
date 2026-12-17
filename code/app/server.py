@@ -1,8 +1,8 @@
 """
 server.py
-轻量级 Python (Starlette + Uvicorn) 学术原型系统服务端
-- 100% 本地离线提供静态资源与 plotly.min.js（无外网 CDN 依赖，答辩零风险）
-- 实时提供 R 统计产物查询、动态 EDA 聚合与精确 95% CI 教学护栏仿真接口
+Python (Starlette + Uvicorn) 交互式统计分析与教学护栏评估原型服务端
+- 本地离线提供静态资源与 plotly.min.js（无外部 CDN 依赖）
+- 提供 R 统计分析产物查询、动态 EDA 筛选聚合与 95% 置信区间预测接口
 
 启动方式：
     python code/app/server.py
@@ -71,7 +71,7 @@ app = Starlette(debug=False, routes=routes)
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="AI 教学护栏统计建模与评估学术原型服务端")
+    parser = argparse.ArgumentParser(description="AI 辅助学习统计建模与教学护栏评估原型服务端")
     parser.add_argument("--host", default="127.0.0.1", help="监听地址")
     parser.add_argument("--port", type=int, default=8501, help="监听端口")
     parser.add_argument("--no-browser", action="store_true", help="启动时不自动打开浏览器")
@@ -79,7 +79,7 @@ def main() -> None:
 
     url = f"http://{args.host}:{args.port}"
     print("=" * 64)
-    print("  AI 辅助学习拐杖效应：统计建模与教学护栏评估系统 (学术版)")
+    print("  AI 辅助学习的拐杖效应：统计建模与教学护栏评估系统")
     print(f"  访问地址: {url}")
     print("=" * 64)
 

@@ -10,7 +10,7 @@
 <body>
   <div class="top-accent-bar"></div>
 
-  <!-- 顶部极简学术导航栏（单色 Lucide SVG 图标，全站零 Emoji） -->
+  <!-- 顶部导航栏 -->
   <header class="site-header">
     <div class="header-inner">
       <a class="brand-mark" href="#overview" onclick="switchPage('overview'); return false;">
@@ -57,8 +57,8 @@
         <div class="kicker">EMPIRICAL STUDY · STATISTICAL ANALYSIS &amp; MODELING (2026)</div>
         <h1>AI 辅助学习的“拐杖效应”：统计建模、因果推断与教学护栏评估</h1>
         <p class="lead">
-          生成式人工智能显著提升了学生练习阶段的即时表现，但这种繁荣究竟源于真实的知识内化，还是认知卸载造成的“能力错觉”？
-          本项目基于大规模高中数学课堂随机对照实验数据，通过 R 统计建模体系（数据质量治理、双因素方差分析、多层线性混合效应模型、逻辑回归优势比分析与贝叶斯因果网络）定量揭示无护栏 AI 的学习代价，并构建可落地的教学护栏仿真平台。
+          生成式人工智能显著提高了学生在课堂练习阶段的即时得分，但这一短期增益是否真正转化为撤除工具后的独立解题能力，抑或诱发了认知卸载与“能力错觉”？
+          本项目基于高中数学课堂随机对照实验数据，运用 R 统计分析体系（数据清洗与多重插补、双因素方差分析、多层线性混合效应模型、逻辑回归优势比估计与贝叶斯网络），定量评估无护栏 AI 的学习影响，并构建面向教学实践的护栏决策仿真原型。
         </p>
         <div class="meta-strip" id="overview-meta"></div>
       </div>
@@ -69,13 +69,13 @@
         <div class="figure-card">
           <div class="figure-header">
             <div class="figure-num">Figure 1.1</div>
-            <h3 class="figure-title">练习期暴涨与撤 AI 后的“拐杖断崖”</h3>
-            <p class="figure-subtitle">对比三组学生在辅助练习（Phase 2）与撤除 AI 独立考试（Phase 3）中的平均得分率轨迹</p>
+            <h3 class="figure-title">练习阶段增益与撤除 AI 后的成绩落差</h3>
+            <p class="figure-subtitle">三组学生在辅助练习（Phase 2）与撤除 AI 独立考试（Phase 3）中的平均得分率变化</p>
           </div>
           <div id="plot-ov-slope" class="plot-box"></div>
           <div class="figure-footer">
             <span>主分析样本：普通班 Honors = 0（n = 2,898 条观测 / 839 名学生）</span>
-            <span>统计引擎：R 4.6.1 实算</span>
+            <span>统计计算：R 4.6.1</span>
           </div>
         </div>
 
@@ -376,13 +376,13 @@
     <section id="page-regression" class="page-section">
       <div class="section-header">
         <div class="kicker">SECTION 04 · REGRESSION &amp; MIXED-EFFECTS MODELING</div>
-        <h2>五阶回归模型进化、混合效应（LMM）与诊断检验</h2>
-        <p>遵循按学生 ID 分组 5 折交叉验证防泄露框架，由固定效应基准 OLS（R1）逐步演进至 AIC 优化、二次多项式与双层随机截距混合效应模型（R5），并执行全套回归假设诊断。</p>
+        <h2>回归模型递进比较、混合效应（LMM）与诊断检验</h2>
+        <p>采用按学生 ID 分组的 5 折交叉验证防泄露框架，由固定效应基准 OLS（R1）逐步扩展至 AIC 变量选择、二次多项式与双层随机截距混合效应模型（R5），并对模型假设进行诊断检验。</p>
       </div>
 
       <div class="subtabs" data-group="reg">
-        <button class="subtab-btn active" data-tab="reg-comp">五阶模型优化对比</button>
-        <button class="subtab-btn" data-tab="reg-params">核心参数表、LMM 方差分解与稳健性</button>
+        <button class="subtab-btn active" data-tab="reg-comp">模型递进与交叉验证对比</button>
+        <button class="subtab-btn" data-tab="reg-params">回归参数、LMM 方差分解与稳健性</button>
         <button class="subtab-btn" data-tab="reg-diag">回归诊断 4 合 1 与 VIF 共线性</button>
       </div>
 
@@ -390,7 +390,7 @@
         <div class="table-wrap">
           <div class="table-caption">
             <div class="table-num">Table 4.1</div>
-            <h4>独立考试成绩（Part3Tot）五阶回归模型性能与 5 折按学生分组交叉验证对比表</h4>
+            <h4>独立考试成绩（Part3Tot）五组回归模型拟合度与按学生分组 5 折交叉验证对比</h4>
           </div>
           <div id="table-reg-comp"></div>
         </div>
@@ -399,8 +399,8 @@
           <div class="figure-card">
             <div class="figure-header">
               <div class="figure-num">Figure 4.1</div>
-              <h3 class="figure-title">模型逐级优化轨迹：AIC 信息准则持续下降</h3>
-              <p class="figure-subtitle">双层混合效应模型 LMM 相对基准 OLS 将 AIC 大幅压低 193.3 分</p>
+              <h3 class="figure-title">模型逐步扩展过程中的 AIC 变化</h3>
+              <p class="figure-subtitle">引入双层随机截距后，LMM 相对基准 OLS 使 AIC 下降 193.3</p>
             </div>
             <div id="plot-reg-aic" class="plot-box"></div>
           </div>
@@ -493,7 +493,7 @@
             <div class="figure-header">
               <div class="figure-num">Figure 5.1</div>
               <h3 class="figure-title">多模型独立测试集 ROC 曲线与 AUC 对比</h3>
-              <p class="figure-subtitle">课内可解释逻辑回归（0.8197）反超 300 棵树随机森林（0.8098）；课中实时预警达 0.8529</p>
+              <p class="figure-subtitle">课前逻辑回归（0.8197）优于 300 棵树随机森林（0.8098）；纳入课中练习信号后 AUC 升至 0.8529</p>
             </div>
             <div id="plot-roc" class="plot-box"></div>
           </div>
@@ -611,10 +611,10 @@
         <div class="kpi-strip kpi-strip-3" id="bn-query-kpis"></div>
 
         <div class="callout callout-warn">
-          <div class="callout-title">反事实推断关键发现：“练习虚假高分陷阱”</div>
+          <div class="callout-title">条件概率推断发现：无护栏环境下的“练习高分假象”</div>
           <p style="margin:0;">
-            当观测到一名<b>中基础学生在 Part 2 练习中取得高分（≥ 70%）</b>时：若其属于<b>无 AI 对照组</b>，撤除资料后独立考试未达标高危概率仅为 <b>9.5%</b>（练习高分等同于真实掌握）；
-            但若其使用<b>无护栏 GPT Base</b>，独立考砸的高危概率竟高达 <b>52.0%</b>（超过对照组的 <b>5 倍</b>）。这表明在无护栏 AI 环境下，仅凭平时练习分数判断掌握程度已完全失效。
+            当一名<b>中等基础学生在 Part 2 练习中取得高分（≥ 70%）</b>时：若其处于<b>无 AI 对照组</b>，撤除资料后独立考试未达标的概率仅为 <b>9.5%</b>，练习高分基本对应真实掌握；
+            而若其使用<b>无护栏 GPT Base</b>，独立考试未达标的条件概率升至 <b>52.0%</b>（超过对照组的 <b>5 倍</b>）。这说明在无护栏 AI 辅助下，仅凭日常练习成绩判断知识掌握程度存在明显偏差。
           </p>
         </div>
       </div>
@@ -625,7 +625,7 @@
       <div class="section-header">
         <div class="kicker">SECTION 06 · DECISION SUPPORT PROTOTYPE</div>
         <h2>实际应用：AI 教学护栏模拟器与学生风险预警工具</h2>
-        <p>面向一线教师与教学管理者：输入目标学生画像，后台实时调用 R 拟合的精确回归系数、协方差矩阵（95% CI）、逻辑回归模型与贝叶斯网络，横向仿真三种 AI 教学策略的定量后果并生成定制干预建议。</p>
+        <p>面向教学评估场景：输入目标学生特征，后台调用 R 拟合的回归系数、协方差矩阵（95% 置信区间）、逻辑回归模型与贝叶斯网络，比较三种 AI 使用策略的预期学业表现与风险概率，并生成对应教学建议。</p>
       </div>
 
       <div class="grid-sim">
@@ -724,8 +724,8 @@
 
   <footer class="site-footer">
     <div class="footer-inner">
-      <span>《统计分析与建模》（2026）期末项目 · 底层统计引擎 R 4.6.1 × 交互原型 Python Starlette + Plotly</span>
-      <span>开源实验数据引用：Bastani et al. (2025), <em>PNAS</em> · 本项目代码采用 MIT License</span>
+      <span>《统计分析与建模》（2026）期末项目 · 统计引擎 R 4.6.1 · 交互原型 Python Starlette + Plotly</span>
+      <span>实验数据来源：Bastani et al. (2025), <em>PNAS</em> · 本项目代码基于 MIT License 开源</span>
     </div>
   </footer>
 

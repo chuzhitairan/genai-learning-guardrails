@@ -1,7 +1,6 @@
 /* ==========================================================================
-   AI 辅助学习的“拐杖效应”——学术出版级交互原型前端控制器
-   - 零 Emoji · OWID / Distill / LaTeX Booktabs 视觉体系
-   - 全部统计指标由 R 4.6.1 实算导出，100% 离线 Plotly 渲染
+   AI 辅助学习的“拐杖效应”——交互原型前端控制器
+   - 全部统计参数由 R 4.6.1 导出，前端离线调用 Plotly 渲染
    ========================================================================== */
 
 (function () {
@@ -159,7 +158,7 @@
   }
 
   /**
-   * 出版级 ggplot2 theme_classic 风格 Plotly 基础布局
+   * ggplot2 theme_classic 风格 Plotly 基础布局
    */
   function classicLayout(overrides = {}) {
     const base = {
@@ -316,12 +315,16 @@
     const ov = eda.dataset_overview;
     const fe = reg.baseline_fe_ols;
     const lmm = reg.r5_lmm_details;
+    const p3BaseRow = fe.part3_coefs.find((r) => r.term === "GPTBase") || {};
+    const p3TutorRow = fe.part3_coefs.find((r) => r.term === "GPTTutor") || {};
+    const p3BaseClP = p3BaseRow.cluster_p !== undefined ? Number(p3BaseRow.cluster_p).toFixed(4) : "0.0155";
+    const p3TutorClP = p3TutorRow.cluster_p !== undefined ? Number(p3TutorRow.cluster_p).toFixed(3) : "0.747";
 
     document.getElementById("overview-meta").innerHTML = `
       <span>原始实验记录：<strong>${ov.raw_rows.toLocaleString()} 条</strong>（主样本普通班 ${ov.clean_main_rows.toLocaleString()} 条）</span>
       <span>参与学生 / 班级 / 教师：<strong>${ov.n_students_all} 人 · ${ov.n_classes_all} 班 · ${ov.n_teachers} 师</strong></span>
-      <span>实验架构：<strong>4 轮数学课堂随机对照（Control / GPT Base / GPT Tutor）</strong></span>
-      <span>统计建模引擎：<strong>R 4.6.1（lme4 · sandwich · mice · bnlearn）</strong></span>
+      <span>实验设计：<strong>4 轮数学课堂随机对照（Control / GPT Base / GPT Tutor）</strong></span>
+      <span>统计计算环境：<strong>R 4.6.1（lme4 · sandwich · mice · bnlearn）</strong></span>
     `;
 
     const kpis = [
@@ -329,31 +332,31 @@
         label: "带护栏 Tutor 练习提分",
         value: `+${fe.part2_gpttutor_rel_pct.toFixed(1)}%`,
         cls: "is-positive",
-        note: `相对对照组基准（Part 2，p < 0.0001）；无护栏 GPT 亦提升 +${fe.part2_gptbase_rel_pct.toFixed(1)}%`,
+        note: `相对对照组基准（Part 2，p < 0.0001）；无护栏 GPT 提升 +${fe.part2_gptbase_rel_pct.toFixed(1)}%`,
       },
       {
         label: "无护栏 GPT 撤除后考分",
         value: `${fe.part3_gptbase_rel_pct.toFixed(1)}%`,
         cls: "is-negative",
-        note: "独立考试（Part 3）显著下滑（聚类稳健 p = 0.011），拐杖效应成立",
+        note: `独立考试（Part 3）显著低于对照（班级聚类 p = ${p3BaseClP}）`,
       },
       {
         label: "带护栏 Tutor 独立考分",
         value: `${fe.part3_gpttutor_rel_pct.toFixed(1)}%`,
         cls: "is-positive",
-        note: "与无 AI 对照组无显著差异（p = 0.85），成功阻断认知依赖退化",
+        note: `与对照组无显著差异（班级聚类 p = ${p3TutorClP}），未见成绩回落`,
       },
       {
         label: "多层混合效应模型 (LMM)",
         value: `R² = ${(lmm.r2_conditional * 100).toFixed(1)}%`,
         cls: "is-accent",
-        note: `学生+班级 ICC = ${lmm.icc_total_pct.toFixed(1)}%，AIC 较基准 OLS 骤降 193.3`,
+        note: `学生+班级 ICC = ${lmm.icc_total_pct.toFixed(1)}%，AIC 较基准 OLS 降低 193.3`,
       },
       {
         label: "高危预警 AUC（课前 / 课中）",
         value: `${clf.roc_curves.glm_step.auc.toFixed(3)} / ${clf.roc_curves.glm_inclass.auc.toFixed(3)}`,
         cls: "is-accent",
-        note: "可解释逻辑回归反超随机森林（0.810），约登阈值召回率 81.4%",
+        note: "逻辑回归优于随机森林（0.810），约登阈值下召回率 81.4%",
       },
     ];
 
@@ -433,7 +436,7 @@
         arrowcolor: PALETTE.control,
         arrowwidth: 1,
         arrowhead: 0,
-        text: `<b>${(cRow.part3_mean * 100).toFixed(1)}%</b> 无AI对照 (+4.0pp)`,
+        text: `<b>${(cRow.part3_mean * 100).toFixed(1)}%</b> 无AI对照 (${fmtSigned((cRow.part3_mean - cRow.part2_mean) * 100, 1)}pp)`,
         font: { size: 11.8, color: PALETTE.control },
       },
       {
@@ -445,7 +448,7 @@
         arrowcolor: PALETTE.tutor,
         arrowwidth: 1,
         arrowhead: 0,
-        text: `<b>${(tRow.part3_mean * 100).toFixed(1)}%</b> 带护栏 Tutor (守底线)`,
+        text: `<b>${(tRow.part3_mean * 100).toFixed(1)}%</b> 带护栏 Tutor (持平对照)`,
         font: { size: 11.8, color: PALETTE.tutor },
       },
       {
@@ -457,7 +460,7 @@
         arrowcolor: PALETTE.base,
         arrowwidth: 1,
         arrowhead: 0,
-        text: `<b>${(bRow.part3_mean * 100).toFixed(1)}%</b> 无护栏 GPT (−13.6pp)`,
+        text: `<b>${(bRow.part3_mean * 100).toFixed(1)}%</b> 无护栏 GPT (${fmtSigned((bRow.part3_mean - bRow.part2_mean) * 100, 1)}pp)`,
         font: { size: 11.8, color: PALETTE.base },
       },
     ];
@@ -549,19 +552,19 @@
     const gptErr = eda.gpt_error_summary;
     document.getElementById("overview-callouts").innerHTML = `
       <div class="callout callout-warn" style="margin:0;">
-        <div class="callout-title">关键机制一：认知卸载与大模型幻觉的叠加风险</div>
+        <div class="callout-title">经验证据一：认知卸载与模型解题误差的叠加影响</div>
         <ul>
-          <li><b>拐杖效应确凿：</b>控制教师、阅卷人、年级与场次固定效应后，无护栏 GPT 练习分暴涨 <b>+${fe.part2_gptbase_rel_pct.toFixed(1)}%</b>，但撤除 AI 后独立考试反跌 <b>${fe.part3_gptbase_rel_pct.toFixed(1)}%</b>（聚类稳健 p = 0.011）。</li>
-          <li><b>隐藏的大模型误差：</b>基于辅助解答语料质检（${gptErr.n_problems} 道题），基础大模型推理逻辑错误率达 <b>${gptErr.avg_logical_error_pct.toFixed(1)}%</b>，算术错误 <b>${gptErr.avg_arithmetic_error_pct.toFixed(1)}%</b>，学生直接抄写答案极易吸收错误思路。</li>
-          <li><b>能力错觉：</b>无护栏组主观自评考试表现（${bRow.perceived_perf_mean.toFixed(2)}）显著高于对照组（${cRow.perceived_perf_mean.toFixed(2)}），与真实考分走势完全背离。</li>
+          <li><b>独立测试成绩下降：</b>控制教师、阅卷人、年级与场次固定效应后，无护栏 GPT 练习分提高 <b>+${fe.part2_gptbase_rel_pct.toFixed(1)}%</b>，但撤除 AI 后独立考试低于对照组 <b>${fe.part3_gptbase_rel_pct.toFixed(1)}%</b>（班级聚类 p = ${p3BaseClP}）。</li>
+          <li><b>模型解答存在误差：</b>对 ${gptErr.n_problems} 道练习题的辅助解答进行核查显示，基础模型的逻辑错误率为 <b>${gptErr.avg_logical_error_pct.toFixed(1)}%</b>，算术错误率为 <b>${gptErr.avg_arithmetic_error_pct.toFixed(1)}%</b>，学生直接采纳答案容易受到错误步骤误导。</li>
+          <li><b>主观自评偏高：</b>无护栏组自评考试表现均分（${bRow.perceived_perf_mean.toFixed(2)}）高于对照组（${cRow.perceived_perf_mean.toFixed(2)}），与客观考试成绩走向相反，反映出明显的“能力错觉”。</li>
         </ul>
       </div>
       <div class="callout callout-ok" style="margin:0;">
-        <div class="callout-title">关键机制二：苏格拉底式教学护栏与课程建模闭环</div>
+        <div class="callout-title">经验证据二：分步引导护栏与多层统计建模结果</div>
         <ul>
-          <li><b>教学护栏有效：</b>通过提示词工程禁止直接给出答案、改为分步引导的 GPT Tutor，练习提分高达 <b>+${fe.part2_gpttutor_rel_pct.toFixed(1)}%</b>，撤除后独立考试守住底线（<b>${fe.part3_gpttutor_rel_pct.toFixed(1)}%</b>，p = 0.85）。</li>
-          <li><b>方法论创新：</b>相比单层 OLS，引入 <code>teacher</code> 固定效应与 <code>(1|Class) + (1|student_id)</code> 双层随机截距后，条件 R² 跃升至 <b>49.94%</b>（ICC = 18.74%，LRT χ² = 84.08）。</li>
-          <li><b>课程全覆盖：</b>系统串联描述统计、数据治理、参数/非参数检验、单/双因素 ANOVA、五阶回归进化、逻辑回归/朴素贝叶斯/随机森林与贝叶斯因果网络。</li>
+          <li><b>教学护栏消除负向效应：</b>通过提示词约束禁止直接给出答案、改为分步提示的 GPT Tutor，练习阶段提分达 <b>+${fe.part2_gpttutor_rel_pct.toFixed(1)}%</b>，撤除后独立考试与对照组基本持平（<b>${fe.part3_gpttutor_rel_pct.toFixed(1)}%</b>，班级聚类 p = ${p3TutorClP}）。</li>
+          <li><b>多层结构方差分解：</b>在保留 <code>teacher</code> 固定效应的基础上引入 <code>(1|Class) + (1|student_id)</code> 双层随机截距后，条件 R² 达到 <b>49.94%</b>（ICC = 18.74%，似然比检验 χ² = 84.08）。</li>
+          <li><b>方法覆盖范围：</b>分析流程依次涵盖描述统计、数据清洗与插补、参数/非参数检验、单/双因素 ANOVA、五组回归模型比较、逻辑回归/朴素贝叶斯/随机森林分类与贝叶斯网络推断。</li>
         </ul>
       </div>
     `;
@@ -1267,7 +1270,7 @@
     const reg = STATE.boot.artifacts.reg;
     const comp = reg.model_comparison;
 
-    // Table 4.1: 五阶回归对比三线表
+    // Table 4.1: 五组回归对比三线表
     renderTable(
       "table-reg-comp",
       [
@@ -1545,10 +1548,10 @@
       <div class="callout" style="margin:0;height:100%;">
         <div class="callout-title">回归诊断定量结论与统计修正</div>
         <ul>
-          <li><b>异方差检出（Breusch-Pagan）：</b>BP = <b>${d.bptest_stat.toFixed(1)}</b>（p &lt; 0.0001），且同一学生在 4 轮实验间存在面板相关。因此全部 OLS 参数均采用 <code>sandwich::vcovCL(~student_id)</code> <b>学生聚类稳健标准误</b>进行推断。</li>
-          <li><b>强影响点受控：</b>全样本最大 Cook 距离仅为 <b>${d.max_cook.toFixed(4)}</b>（远低于警戒阈值 0.5 与 1.0），无畸变杠杆点左右回归斜率。</li>
-          <li><b>无多重共线性：</b>14 个核心自变量的最大 VIF = <b>${Math.max(...vifs.map((x) => x.vif)).toFixed(2)}</b>，全线低于 2.0，参数估计稳定可解释。</li>
-          <li><b>非线性改进：</b>残差图上凹形态印证了 R4 中加入 <code>I(gpa_c^2)</code> 二次项的必要性（嵌套 F = <b>${reg.r4_nested_f_test.f_stat.toFixed(2)}</b>，p &lt; 0.0001）。</li>
+          <li><b>异方差检出（Breusch-Pagan）：</b>BP = <b>${d.bptest_stat.toFixed(1)}</b>（p &lt; 0.0001），且实验按班级整群随机分组、同一学生在 4 轮测试间存在组内相关。因此各 OLS 模型均采用 <code>sandwich::vcovCL(~Class)</code> <b>班级层面聚类稳健标准误</b>进行推断。</li>
+          <li><b>强影响点受控：</b>全样本最大 Cook 距离为 <b>${d.max_cook.toFixed(4)}</b>（远低于常用阈值 0.5 与 1.0），无单个异常样本显著改变回归斜率。</li>
+          <li><b>无多重共线性：</b>14 个核心自变量的最大 VIF = <b>${Math.max(...vifs.map((x) => x.vif)).toFixed(2)}</b>，均低于 2.0，参数估计稳定。</li>
+          <li><b>非线性项验证：</b>残差图呈上凹趋势，支持 R4 引入 <code>I(gpa_c^2)</code> 二次项（嵌套 F = <b>${reg.r4_nested_f_test.f_stat.toFixed(2)}</b>，p &lt; 0.0001）。</li>
         </ul>
       </div>
     `;
@@ -1659,7 +1662,7 @@
           { key: "term", label: "自变量", render: (r) => labelTerm(r.term) },
           { key: "estimate", label: "回归系数 β", num: true, render: (r) => `<b>${fmtNum(r.estimate, 4)}</b>` },
           { key: "std_error", label: "常规 SE", num: true, render: (r) => fmtNum(r.std_error, 4) },
-          { key: "cluster_se", label: "学生聚类 SE", num: true, render: (r) => fmtNum(r.cluster_se, 4) },
+          { key: "cluster_se", label: "班级聚类 SE", num: true, render: (r) => fmtNum(r.cluster_se, 4) },
           { key: "cluster_t", label: "聚类 t 值", num: true, render: (r) => fmtNum(r.cluster_t, 2) },
           { key: "cluster_p", label: "聚类 p 值", num: true, render: (r) => `${fmtP(r.cluster_p)} ${sigHtml(r.cluster_p)}` },
         ],
@@ -1751,12 +1754,12 @@
     const lrt = clf.glm_lrt_vs_null;
     document.getElementById("clf-roc-insight").innerHTML = `
       <div class="callout" style="margin:0;height:100%;">
-        <div class="callout-title">模型对比核心发现与统计显著性</div>
+        <div class="callout-title">模型性能对比与统计检验</div>
         <ul>
-          <li><b>简约可解释模型反超黑盒：</b>课程核心逻辑回归（AUC = <b>${clf.roc_curves.glm_step.auc.toFixed(4)}</b>）不仅优于朴素贝叶斯（${clf.roc_curves.naive_bayes.auc.toFixed(4)}），更以更少方差反超 300 棵树随机森林（${clf.roc_curves.random_forest.auc.toFixed(4)}）。</li>
-          <li><b>整体似然比显著：</b>全模型较零模型对数似然比 χ² = <b>${lrt.chi2.toFixed(1)}</b>（df = ${lrt.df}, p &lt; 0.0001），McFadden 伪 R² = <b>${lrt.mcfadden_r2.toFixed(4)}</b>。</li>
-          <li><b>课中实时信号跃升：</b>纳入 Part 2 练习得分与主观自评后，C5 预警 AUC 进一步跃升至 <b>${clf.roc_curves.glm_inclass.auc.toFixed(4)}</b>。</li>
-          <li><b>约登阈值优化（C2b）：</b>将截断阈值由默认 0.50 微调至训练集约登最优 <b>${sp.youden_opt_threshold.toFixed(4)}</b>，高危漏报明显下降，召回率提升至 <b>81.4%</b>。</li>
+          <li><b>参数模型表现占优：</b>课前逻辑回归（AUC = <b>${clf.roc_curves.glm_step.auc.toFixed(4)}</b>）不仅优于朴素贝叶斯（${clf.roc_curves.naive_bayes.auc.toFixed(4)}），也略高于 300 棵树随机森林（${clf.roc_curves.random_forest.auc.toFixed(4)}），同时保留了直接的优势比解释。</li>
+          <li><b>整体似然比显著：</b>全模型较零模型的对数似然比 χ² = <b>${lrt.chi2.toFixed(1)}</b>（df = ${lrt.df}, p &lt; 0.0001），McFadden 伪 R² = <b>${lrt.mcfadden_r2.toFixed(4)}</b>。</li>
+          <li><b>课中信息增益：</b>加入 Part 2 练习得分与主观自评后，C5 课中预警模型 AUC 进一步提高至 <b>${clf.roc_curves.glm_inclass.auc.toFixed(4)}</b>。</li>
+          <li><b>约登阈值调整（C2b）：</b>将分类阈值由默认 0.50 调整至训练集约登最优值 <b>${sp.youden_opt_threshold.toFixed(4)}</b>，测试集高危漏报减少，召回率提升至 <b>81.4%</b>。</li>
         </ul>
       </div>
     `;
@@ -2317,14 +2320,14 @@
     const cls = baseHigh ? "callout callout-warn" : "callout callout-ok";
     const tutorCompareText =
       savedPp >= 0
-        ? `改用<b>苏格拉底式带护栏 GPT Tutor</b> 后，预期独立考分可相对无护栏方案挽回 <b>+${savedPp.toFixed(1)} 个百分点</b>，同时避免“练习高分错觉”。`
-        : `在极低基础区间内，带护栏 GPT Tutor 与无护栏方案的预期独立考分接近（相差 <b>${fmtSigned(savedPp, 1)} 个百分点</b>），说明纯 AI 工具难以单独弥补薄弱前置知识，应优先介入教师人工补差。`;
+        ? `改用<b>分步引导的带护栏 GPT Tutor</b> 后，预期独立考试得分相对无护栏方案可提高 <b>+${savedPp.toFixed(1)} 个百分点</b>，有助于减少“练习高分假象”。`
+        : `在较低基础区间内，带护栏 GPT Tutor 与无护栏方案的预期独立考分相近（差值 <b>${fmtSigned(savedPp, 1)} 个百分点</b>），表明单靠 AI 工具较难弥补前置知识缺口，建议优先安排教师人工辅导。`;
     document.getElementById("sim-advice").innerHTML = `
       <div class="${cls}" style="margin:20px 0 0 0;">
-        <div class="callout-title">定制化教学护栏干预建议（当前画像：${tierDesc} · GPA ${payload.gpa.toFixed(2)}）</div>
+        <div class="callout-title">教学护栏建议（当前设定：${tierDesc} · GPA ${payload.gpa.toFixed(2)}）</div>
         <p style="margin:0;">
-          若向该学生开放<b>无护栏通用 AI（GPT Base）</b>，其练习得分预计达 <b>${(rBase.p2 * 100).toFixed(1)}%</b>，但撤除 AI 后独立考试将骤降至 <b>${(rBase.p3 * 100).toFixed(1)}%</b>（拐杖落差 ${fmtSigned(rBase.gap * 100, 1)}pp，GLM 高危概率 <b>${(rBase.risk_glm * 100).toFixed(1)}%</b>${baseHigh ? "，已触发红色预警阈值" : ""}）。
-          ${tutorCompareText} 建议在课中对练习高分但习惯薄弱的学生加设无工具小测核验。
+          若向该学生开放<b>无护栏通用 AI（GPT Base）</b>，其练习得分预计达 <b>${(rBase.p2 * 100).toFixed(1)}%</b>，但撤除 AI 后独立考试回落至 <b>${(rBase.p3 * 100).toFixed(1)}%</b>（拐杖落差 ${fmtSigned(rBase.gap * 100, 1)}pp，GLM 未达标风险概率 <b>${(rBase.risk_glm * 100).toFixed(1)}%</b>${baseHigh ? "，高于约登预警阈值" : ""}）。
+          ${tutorCompareText} 建议对练习得分高但学习习惯偏弱的学生配合独立随堂测验进行核验。
         </p>
       </div>
     `;

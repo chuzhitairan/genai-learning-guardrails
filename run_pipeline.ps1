@@ -1,6 +1,6 @@
 ﻿# ==============================================================================
 # run_pipeline.ps1
-# 一键复现全套 R 统计分析建模并启动 Python 学术出版级 Web 原型系统
+# 依次运行 R 统计分析建模脚本并启动 Python 交互原型服务端
 # ==============================================================================
 $ErrorActionPreference = "Stop"
 Set-Location $PSScriptRoot
@@ -11,10 +11,10 @@ if (-not (Test-Path $rscript)) {
     if ($cmd) { $rscript = $cmd.Source } else { throw "未找到 Rscript，请先安装 R 并在 PATH 中配置。" }
 }
 
-Write-Host ">>> [1/2] 运行全套 R 统计建模管道 (01~04)..." -ForegroundColor Cyan
+Write-Host ">>> [1/2] 运行 R 统计分析与建模脚本 (01~04)..." -ForegroundColor Cyan
 & $rscript "code/r_modeling/run_all.R"
 
-Write-Host "`n>>> [2/2] 启动 Python (Starlette + Plotly) 学术评估原型系统..." -ForegroundColor Green
+Write-Host "`n>>> [2/2] 启动 Python (Starlette + Plotly) 交互原型服务端..." -ForegroundColor Green
 if (Test-Path ".venv\Scripts\python.exe") {
     & ".venv\Scripts\python.exe" "code/app/server.py"
 } else {
