@@ -1,0 +1,16 @@
+# 虚拟环境与本地 R 依赖库（不要上传到 GitHub/Gitee，也不要打进 Canvas zip）
+.venv/
+.r_lib/
+__pycache__/
+*.pyc
+.Rhistory
+.RData
+.Rproj.user/
+
+# 临时上游参考仓库（数据已规范归档至 data/raw/）
+_upstream_ref/
+_upstream.zip
+
+# 系统临时文件
+.DS_Store
+Thumbs.db
