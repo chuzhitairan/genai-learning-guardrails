@@ -2,7 +2,7 @@
 app.py
 《统计分析与建模》2026 期末项目交互式原型系统主入口
 运行方式：
-    streamlit run project_genai_learning/code/app/app.py
+    streamlit run code/app/app.py
 """
 
 from __future__ import annotations
@@ -38,9 +38,15 @@ except Exception as exc:
 
 # 侧边栏导航
 with st.sidebar:
-    st.markdown("### 🎓 AI 教学护栏统计评估系统")
-    st.caption("《统计分析与建模》2026 期末项目原型")
-    st.divider()
+    st.markdown(
+        """
+        <div class="sidebar-brand">
+            <h3>🎓 AI 教学护栏评估系统</h3>
+            <p>《统计分析与建模》2026 期末项目<br>R 统计引擎 × Python 交互原型</p>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
 
     nav_options = [
         "🏠 项目概览与核心发现",
@@ -52,20 +58,23 @@ with st.sidebar:
     ]
     selected_page = st.radio("系统功能导航", nav_options, label_visibility="collapsed")
 
-    st.divider()
+    st.write("")
     ov = artifacts["eda"]["dataset_overview"]
-    st.markdown("**数据与架构摘要**")
     st.markdown(
         f"""
-        - **数据来源**：高中数学 RCT 开源实验数据
-        - **数据规模**：2.85 MB（≤10 MB 合规）
-        - **主分析样本**：{ov['clean_main_rows']:,} 条 / {ov['n_students_main']} 人
-        - **统计建模**：R 4.6.1（第 3~12 讲）
-        - **原型系统**：Python Streamlit + Plotly
-        """
+        <div class="sidebar-meta">
+            <b>数据与架构摘要</b><br>
+            • <b>数据规模</b>：2.85 MB（≤10 MB）<br>
+            • <b>主分析样本</b>：{ov['clean_main_rows']:,} 条 / {ov['n_students_main']} 人<br>
+            • <b>覆盖班级</b>：{ov['n_classes_main']} 个普通班 + 6 重点班<br>
+            • <b>统计建模</b>：R 4.6.1（第 3~12 讲）<br>
+            • <b>前端可视化</b>：Streamlit + Plotly
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
-    st.divider()
-    st.caption("提示：所有统计参数、p值、AIC、ROC与贝叶斯网络推断均由 R 脚本离线严格拟合导出，前端实时渲染与交互仿真。")
+    st.write("")
+    st.caption("所有回归系数、p 值、AIC、ROC 与贝叶斯网络推断均由 R 脚本严格拟合导出，前端实时渲染与仿真。")
 
 # 页面路由
 if selected_page == nav_options[0]:
