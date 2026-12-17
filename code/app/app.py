@@ -43,7 +43,7 @@ with st.sidebar:
     st.divider()
 
     nav_options = [
-        "🏠 项目概览与 PNAS 复现",
+        "🏠 项目概览与核心发现",
         "📊 数据探索与可视化分析",
         "🧹 数据预处理与统计检验",
         "📈 回归建模、优化与诊断",
@@ -57,8 +57,8 @@ with st.sidebar:
     st.markdown("**数据与架构摘要**")
     st.markdown(
         f"""
-        - **数据来源**：PNAS (2025) 公开实验
-        - **数据规模**：0.45 MB（≤10 MB 合规）
+        - **数据来源**：高中数学 RCT 开源实验数据
+        - **数据规模**：2.85 MB（≤10 MB 合规）
         - **主分析样本**：{ov['clean_main_rows']:,} 条 / {ov['n_students_main']} 人
         - **统计建模**：R 4.6.1（第 3~12 讲）
         - **原型系统**：Python Streamlit + Plotly

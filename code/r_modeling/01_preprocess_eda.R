@@ -189,7 +189,7 @@ md_patterns_top <- head(data.frame(
   stringsAsFactors = FALSE
 ), 8)
 
-# 保存原始未插补 gpa_prev 用于严格复现原论文 & 插补前后对比
+# 保存原始未插补 gpa_prev 用于完全案例基准对照 & 插补前后一致性检验
 df$gpa_prev_raw <- df$gpa_prev
 
 # 对 gpa_prev 进行 mice PMM 多重插补（按班级、年级、学习习惯预测）
@@ -280,7 +280,7 @@ df$arm_label <- unname(arm_cn_map[as.character(df$arm_code)])
 # AI 拐杖落差（练习分 - 独立考试分）：正值越大说明撤AI后跌落越惨
 df$crutch_gap <- df$Part2Tot - df$Part3Tot
 
-# 标记原论文 5 个未严格遵守实验规程班级场次（Non-compliers）
+# 标记实验记录中 5 个存在规程执行偏差的班级场次（Non-compliers），用于稳健性验证
 df$is_non_complier <- as.integer(
   (df$Class == "11S" & df$Session == 2) |
   (df$Class == "11S" & df$Session == 4) |

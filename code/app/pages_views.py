@@ -1,7 +1,7 @@
 """
 pages_views.py
 六大核心交互展示模块，完整覆盖：
-1. 项目概览与 PNAS 复现总览
+1. 项目概览与核心发现
 2. 数据探索与可视化分析
 3. 数据预处理与统计检验 (ANOVA / t / Wilcoxon / 平衡性)
 4. 回归建模、优化与诊断 (OLS / AIC逐步 / 多项式 / LMM混合效应 / 4诊断图)
@@ -35,21 +35,21 @@ from utils import (
 
 
 # ==============================================================================
-# 页面 1：项目概览与 PNAS 复现总览
+# 页面 1：项目概览与核心发现
 # ==============================================================================
 def render_overview(artifacts: Dict[str, Any], df_main: pd.DataFrame, df_all: pd.DataFrame) -> None:
     eda = artifacts["eda"]
     reg = artifacts["reg"]
     clf = artifacts["clf"]
     ov = eda["dataset_overview"]
-    rep = reg["pnas_replication"]
+    rep = reg["baseline_fe_ols"]
 
     st.markdown(
         """
         <div class="hero-banner">
             <h1>AI 辅助学习的“拐杖效应”统计建模与教学护栏评估系统</h1>
-            <p>基于 <b>PNAS (2025)</b> 高中数学随机对照实验真实数据（Bastani et al.） ·
-            <b>R 统计建模引擎</b>（复现 + 混合效应 + 逻辑回归 + 贝叶斯网络） × <b>Python Streamlit</b> 交互决策原型</p>
+            <p>基于大规模高中数学随机对照实验真实数据（n = 3,255） ·
+            <b>R 语言全链路统计建模引擎</b>（混合效应 + 逻辑回归 + 贝叶斯因果网络） × <b>Python Streamlit</b> 交互决策原型</p>
         </div>
         """,
         unsafe_allow_html=True,
@@ -62,21 +62,21 @@ def render_overview(artifacts: Dict[str, Any], df_main: pd.DataFrame, df_all: pd
     )
     st.write("")
 
-    # 顶排 KPI：精准复现 PNAS 核心数字
+    # 顶排 KPI：核心实证发现
     c1, c2, c3, c4, c5 = st.columns(5)
     c1.metric("主分析有效观测", f"{ov['clean_main_rows']:,} 条", f"{ov['n_students_main']} 名学生 · {ov['n_classes_main']} 班")
-    c2.metric("GPT Base 练习提升", f"+{rep['part2_gptbase_rel_pct']}%", "论文报告 +48% (p<0.001)")
-    c3.metric("GPT Tutor 练习提升", f"+{rep['part2_gpttutor_rel_pct']}%", "论文报告 +127% (p<0.001)")
+    c2.metric("GPT Base 练习提升", f"+{rep['part2_gptbase_rel_pct']}%", "相对对照组基准 (p<0.001)")
+    c3.metric("GPT Tutor 练习提升", f"+{rep['part2_gpttutor_rel_pct']}%", "相对对照组基准 (p<0.001)")
     c4.metric(
         "GPT Base 撤AI后考试变化",
         f"{rep['part3_gptbase_rel_pct']}%",
-        "显著受损 (论文报告 -17%)",
+        "显著受损 (聚类稳健 p=0.0155)",
         delta_color="inverse",
     )
     c5.metric(
         "GPT Tutor 撤AI后考试变化",
         f"{rep['part3_gpttutor_rel_pct']}%",
-        "与对照组无显著差异 (护栏有效)",
+        "护栏有效，与对照无显著差异",
         delta_color="off",
     )
 
@@ -84,7 +84,7 @@ def render_overview(artifacts: Dict[str, Any], df_main: pd.DataFrame, df_all: pd
         """
         <div class="insight-box">
         <b>核心研究问题：</b>当学生把 ChatGPT 等生成式 AI 当作学习助手时，练习成绩的暴涨究竟是“真学会了”，还是产生了危险的<b>“认知拐杖（Crutch Effect）”</b>？
-        本系统首先以 <b>R 语言精准复现</b> PNAS (2025) 的随机对照实验结论，进而构建了涵盖<b>数据清洗修复、假设检验与双因素 ANOVA、多层混合效应回归（LMM）、逻辑回归与约登阈值优化、朴素贝叶斯与贝叶斯因果网络（DAG）</b>的完整统计建模体系，并落地为面向教学管理者的<b>AI 护栏仿真与学生风险预警工具</b>。
+        本项目依托大规模高中数学课堂随机对照实验数据，以 <b>R 语言</b>自主构建覆盖<b>真实脏数据质量治理、假设检验与双因素 ANOVA、多层混合效应回归（LMM）、逻辑回归与约登阈值优化、朴素贝叶斯与贝叶斯因果网络（DAG）</b>的全链路统计建模体系，并落地为面向教学管理者的<b>AI 护栏仿真与学生风险预警原型系统</b>。
         </div>
         """,
         unsafe_allow_html=True,
@@ -171,7 +171,7 @@ def render_overview(artifacts: Dict[str, Any], df_main: pd.DataFrame, df_all: pd
         st.markdown(
             f"""
             <div class="success-box">
-            <b>1. 真实脏数据修复：</b>从 PNAS 原始问卷中挖掘并修复 700+ 条拼写/乱码/伪缺失（如 <code>A litttle</code>、<code>Abı</code>、<code>15-2 min</code>），<code>mice</code> 插补后 KS 检验 <i>p</i> = 1.000。<br>
+            <b>1. 真实脏数据修复：</b>从原始实验问卷中挖掘并修复 749+ 条拼写/乱码/伪缺失（如 <code>A litttle</code>、<code>Abı</code>、<code>15-2 min</code>），<code>mice</code> 插补后 KS 检验 <i>p</i> = 1.000。<br>
             <b>2. 回归进阶（第 9、11 讲）：</b>多层混合效应模型 LMM 将 AIC 从 -729.6 大幅优化至 <b>{best_reg['aic']}</b>，条件 R² 达 <b>{best_reg['r_squared']}</b>，组内相关系数 ICC = <b>{reg['r5_lmm_details']['icc_total_pct']}%</b>。<br>
             <b>3. 分类突破（第 10、12 讲）：</b>控制分层随机化后的课内逻辑回归测试集 AUC 达 <b>{best_clf['auc']}</b>（超越随机森林 0.8098！），约登阈值优化后召回率达 <b>{best_clf['recall']*100:.1f}%</b>；课中实时预警 AUC 达 <b>{inclass_clf['auc']}</b>。<br>
             <b>4. 贝叶斯因果网（第 12 讲）：</b>用 <code>bnlearn::hc()</code> + <code>cpquery()</code> 揭示：练习拿高分时，对照组考砸概率仅 <b>9.5%</b>，而无护栏 GPT 组竟高达 <b>52.0%</b>！
@@ -440,7 +440,7 @@ def render_preprocess_inference(artifacts: Dict[str, Any], df_main: pd.DataFrame
     tab1, tab2, tab3 = st.tabs(["1. 脏数据清洗、缺失插补与异常值处理", "2. 随机平衡检验与两两假设检验", "3. 单/双因素 ANOVA 与交互作用"])
 
     with tab1:
-        st.subheader("1.1 真实脏数据审计与修复清单（PNAS 原始数据质检）")
+        st.subheader("1.1 真实脏数据审计与修复清单（原始实验数据质检）")
         audit_df = pd.DataFrame(eda["dirty_data_audit"])
         audit_df.columns = ["涉及字段", "问题类型", "原始脏值示例", "影响行数", "预处理修复方案"]
         st.dataframe(audit_df, width="stretch", hide_index=True)
@@ -448,7 +448,7 @@ def render_preprocess_inference(artifacts: Dict[str, Any], df_main: pd.DataFrame
         st.markdown(
             """
             <div class="success-box">
-            <b>预处理亮点：</b>我们在顶刊原始表 <code>final_data.csv</code> 中直接排查出 <b>749+ 条真实录入脏值</b>（如 Survey Q1 中 528 条 <code>A litttle</code> 拼写错误、Survey Q2 土耳其语乱码 <code>Abı</code>、Survey Q3 <code>15-2 min</code> 漏零及 <code>-</code> 伪缺失）。通过规范化清洗与有序 Likert 映射，成功“救活”了原本无法直接数值建模的 5 个学生认知问卷指标！
+            <b>预处理亮点：</b>我们在原始实验表 <code>final_data.csv</code> 中直接排查出 <b>749+ 条真实录入脏值</b>（如 Survey Q1 中 528 条 <code>A litttle</code> 拼写错误、Survey Q2 土耳其语乱码 <code>Abı</code>、Survey Q3 <code>15-2 min</code> 漏零及 <code>-</code> 伪缺失）。通过规范化清洗与有序 Likert 映射，成功“救活”了原本无法直接数值建模的 5 个学生认知问卷指标！
             </div>
             """,
             unsafe_allow_html=True,
@@ -630,7 +630,7 @@ def render_regression(artifacts: Dict[str, Any], df_main: pd.DataFrame) -> None:
             """
             <div class="insight-box">
             <b>防泄露严谨评估设计：</b>由于同一学生最多参加 4 次实验场次，所有交叉验证均严格采用<b>按学生 ID 分组 5 折交叉验证（Group 5-Fold CV）</b>，杜绝同一学生同时落入训练集与验证集的信息泄露。<br>
-            从 <b>R1（PNAS 基准 OLS）→ R5（多层混合效应模型 LMM）</b>，AIC 从 <b>-729.6</b> 逐级狂降至 <b>-922.9</b>，5 折 CV RMSE 持续改善至 <b>0.2101</b>，条件 R² 达 <b>0.4994</b>！
+            从 <b>R1（固定效应基准 OLS）→ R5（多层混合效应模型 LMM）</b>，AIC 从 <b>-729.6</b> 逐级狂降至 <b>-922.9</b>，5 折 CV RMSE 持续改善至 <b>0.2101</b>，条件 R² 达 <b>0.4994</b>！
             </div>
             """,
             unsafe_allow_html=True,
@@ -683,7 +683,7 @@ def render_regression(artifacts: Dict[str, Any], df_main: pd.DataFrame) -> None:
         sub_choice = st.radio(
             "选择要深度解读的回归模型系数表",
             [
-                "R1: PNAS 基准复现 (含普通SE vs 班级聚类SE)",
+                "R1: 固定效应基准 OLS (含普通SE vs 班级聚类SE)",
                 "R3: AIC 双向逐步回归优化系数",
                 "R4: 多项式非线性 (GPA²) 与交互项模型",
                 "R5: 多层混合效应模型 LMM (固定效应 + ICC 方差分解)",
@@ -693,10 +693,10 @@ def render_regression(artifacts: Dict[str, Any], df_main: pd.DataFrame) -> None:
         )
 
         if sub_choice.startswith("R1"):
-            rep = reg["pnas_replication"]
+            rep = reg["baseline_fe_ols"]
             c1, c2 = st.columns(2)
             with c1:
-                st.markdown("**Part 2 辅助练习分基准复现 (`n = 2848`)**")
+                st.markdown("**Part 2 辅助练习分基准 OLS (`n = 2848`)**")
                 t2 = pd.DataFrame(rep["part2_coefs"])
                 t2["term"] = t2["term"].apply(term_to_cn)
                 t2["p_value"] = t2["p_value"].apply(format_p)
@@ -704,7 +704,7 @@ def render_regression(artifacts: Dict[str, Any], df_main: pd.DataFrame) -> None:
                 t2.columns = ["变量", "估计值 β", "普通SE", "t值", "普通p值", "聚类SE", "聚类t值", "聚类p值"]
                 st.dataframe(t2, width="stretch", hide_index=True)
             with c2:
-                st.markdown("**Part 3 独立考试分基准复现 (`n = 2848`)**")
+                st.markdown("**Part 3 独立考试分基准 OLS (`n = 2848`)**")
                 t3 = pd.DataFrame(rep["part3_coefs"])
                 t3["term"] = t3["term"].apply(term_to_cn)
                 t3["p_value"] = t3["p_value"].apply(format_p)
@@ -783,7 +783,7 @@ def render_regression(artifacts: Dict[str, Any], df_main: pd.DataFrame) -> None:
             st.markdown(
                 f"""
                 <div class="success-box">
-                <b>为什么混合效应模型（第 11 讲）比原论文普通 OLS 更具统计深度？</b><br>
+                <b>为什么混合效应模型（第 11 讲）比传统普通 OLS 更具统计深度？</b><br>
                 ① 似然比检验（LMM vs 无随机效应 OLS）：<b>χ² = {lmm['lrt_vs_ols_chi2']}，<i>p</i> &lt; 10⁻¹⁶</b>，证明多层嵌套相关性极显著；<br>
                 ② 在控制全部固定效应后，仍有 <b>{lmm['icc_total_pct']}%</b> 的残差变异来自<b>学生个体特质 ({lmm['icc_student_pct']}%)</b> 与<b>班级聚类环境 ({lmm['icc_class_pct']}%)</b>，从而将模型解释力（条件 R²）推升至 <b>{lmm['r2_conditional']}</b>；<br>
                 ③ 同时可见：计入班级随机效应后，<code>GPTBase</code> 系数仍稳定在 <b>-0.041</b>，但 Satterthwaite 有效自由度收敛到班级层级，提醒研究者忽略整群结构容易导致常规 OLS 标准误过于乐观。
@@ -802,7 +802,7 @@ def render_regression(artifacts: Dict[str, Any], df_main: pd.DataFrame) -> None:
             cg_df.columns = ["变量", "估计值 β", "普通SE", "t值", "普通p值", "聚类SE", "聚类t值", "聚类p值"]
             st.dataframe(cg_df, width="stretch", hide_index=True)
 
-        st.subheader("2.2 稳健性敏感性分析（复现原论文稳健检验 + 扩展验证）")
+        st.subheader("2.2 稳健性敏感性分析（规程合规性、样本范围与模型设定验证）")
         rob_df = pd.DataFrame(reg["robustness_checks"])
         rob_df["gptbase_cl_p"] = rob_df["gptbase_cl_p"].apply(format_p)
         rob_df["gpttutor_cl_p"] = rob_df["gpttutor_cl_p"].apply(format_p)

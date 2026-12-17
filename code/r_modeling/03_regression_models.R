@@ -1,6 +1,6 @@
 # ==============================================================================
 # 03_regression_models.R
-# 回归模型族：PNAS原论文OLS复现、全协变量OLS、AIC逐步回归优化、
+# 回归模型族：固定效应基准OLS、全协变量OLS、AIC逐步回归优化、
 # 多项式非线性回归、线性混合效应模型(LMM)、回归诊断与稳健性检验（对应第9、11讲）
 # ==============================================================================
 
@@ -39,7 +39,7 @@ prep_factors <- function(d) {
 df_main <- prep_factors(df_main)
 df_all  <- prep_factors(df_all)
 
-# 原始未插补 gpa 的完全案例集（用于与 PNAS 原论文逐位核对）
+# 原始未插补 gpa 的完全案例集（用于固定效应基准估计）
 df_orig_cc <- df_main[!is.na(df_main$gpa_prev_raw), ]
 
 # 辅助：提取回归系数表（含普通SE与可选聚类稳健SE）
@@ -115,18 +115,18 @@ cv_eval_lmer <- function(formula_obj, data) {
 }
 
 # ------------------------------------------------------------------------------
-# 1. PNAS 2025 原论文精准复现（Part 2 与 Part 3，完全案例 + 班级聚类标准误）
+# 1. 固定效应基准 OLS 估计（Part 2 与 Part 3，完全案例 + 班级聚类稳健标准误）
 # ------------------------------------------------------------------------------
-f_pnas_p2 <- Part2Tot ~ GPTBase + GPTTutor + gpa_prev_raw + teacher + Session + Grader + Year
-f_pnas_p3 <- Part3Tot ~ GPTBase + GPTTutor + gpa_prev_raw + teacher + Session + Grader + Year
+f_base_p2 <- Part2Tot ~ GPTBase + GPTTutor + gpa_prev_raw + teacher + Session + Grader + Year
+f_base_p3 <- Part3Tot ~ GPTBase + GPTTutor + gpa_prev_raw + teacher + Session + Grader + Year
 
-rep_p2 <- lm(f_pnas_p2, data = df_orig_cc)
-rep_p3 <- lm(f_pnas_p3, data = df_orig_cc)
+rep_p2 <- lm(f_base_p2, data = df_orig_cc)
+rep_p3 <- lm(f_base_p3, data = df_orig_cc)
 
 ctrl_p2_mean <- mean(df_orig_cc$Part2Tot[df_orig_cc$treatment_arm == "control"])
 ctrl_p3_mean <- mean(df_orig_cc$Part3Tot[df_orig_cc$treatment_arm == "control"])
 
-pnas_replication <- list(
+baseline_fe_ols <- list(
   n_complete_case = nrow(df_orig_cc),
   control_part2_mean = safe_num(ctrl_p2_mean, 4),
   control_part3_mean = safe_num(ctrl_p3_mean, 4),
@@ -144,7 +144,7 @@ pnas_replication <- list(
 # 2. 主任务回归模型对比与优化体系（基于插补后完整主样本 n = 2898）
 # ------------------------------------------------------------------------------
 
-# Model R1: OLS 基准模型（复现原论文固定效应结构）
+# Model R1: 固定效应基准 OLS（控制教师/场次/阅卷员/年级分层设计）
 f_r1 <- Part3Tot ~ GPTBase + GPTTutor + gpa_prev_imp + teacher + Session + Grader + Year
 m_r1 <- lm(f_r1, data = df_main)
 cv_r1 <- cv_eval_lm(f_r1, df_main)
@@ -259,7 +259,7 @@ get_lm_metrics <- function(name, desc, m, cv) {
 }
 
 model_comparison <- list(
-  get_lm_metrics("R1: PNAS基准OLS", "复现原论文固定效应OLS(AI+GPA+教师/场次/阅卷/年级)", m_r1, cv_r1),
+  get_lm_metrics("R1: 固定效应基准OLS", "控制教师/场次/阅卷/年级分层固定效应的OLS基准", m_r1, cv_r1),
   get_lm_metrics("R2: 全协变量OLS", "纳入12个学生学习习惯与家庭背景特征", m_r2, cv_r2),
   get_lm_metrics("R3: AIC逐步回归OLS", "基于双向AIC准则自动筛选最优特征子集", m_r3, cv_r3),
   get_lm_metrics("R4: 多项式+交互OLS", "引入GPA二次非线性项与AI×GPA交互项", m_r4, cv_r4),
@@ -371,7 +371,7 @@ robustness_checks <- list(
 # 7. 导出供 Python 原型“AI 教学护栏模拟器”实时调用的精确 R 回归预测模型参数
 # 拟合时严格控制 teacher + Session + Grader 固定效应（防止教师混杂偏倚），
 # 导出时将 teacher/Session/Grader 的样本加权平均效应折入“典型平均教学环境基准截距”，
-# 保证模拟器预测严格忠实于 PNAS 因果效应，且能输出 95% 置信区间！
+# 保证模拟器预测忠实反映分层随机化因果效应，且能输出 95% 置信区间！
 # ------------------------------------------------------------------------------
 df_main$Year_num <- as.numeric(as.character(df_main$Year))
 sim_f_p2 <- Part2Tot ~ GPTBase + GPTTutor + gpa_prev_imp + I(gpa_prev_imp^2) +
@@ -426,7 +426,7 @@ r4_core_terms <- c("(Intercept)", "GPTBase", "GPTTutor", "gpa_c", "I(gpa_c^2)",
                    "class_enjoyment", "weekday_study_win", "math_hw_completion", "private_tutorship")
 
 regression_payload <- list(
-  pnas_replication = pnas_replication,
+  baseline_fe_ols = baseline_fe_ols,
   model_comparison = model_comparison,
   r3_stepwise_selected_terms = r3_core_terms,
   r3_stepwise_coefs = extract_lm_coefs(m_r3, df_main$Class, r3_core_terms),

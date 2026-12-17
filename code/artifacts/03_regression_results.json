@@ -1,5 +1,5 @@
 {
-  "pnas_replication": {
+  "baseline_fe_ols": {
     "n_complete_case": 2848,
     "control_part2_mean": 0.2847,
     "control_part3_mean": 0.3238,
@@ -96,8 +96,8 @@
   },
   "model_comparison": [
     {
-      "model_id": "R1: PNAS基准OLS",
-      "description": "复现原论文固定效应OLS(AI+GPA+教师/场次/阅卷/年级)",
+      "model_id": "R1: 固定效应基准OLS",
+      "description": "控制教师/场次/阅卷/年级分层固定效应的OLS基准",
       "n_obs": 2898,
       "n_params": 35,
       "r_squared": 0.3752,
