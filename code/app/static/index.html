@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI 辅助学习的“拐杖效应”——统计建模与教学护栏评估系统</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+  <script src="/vendor/plotly.min.js"></script>
+</head>
+<body>
+  <div class="top-accent-bar"></div>
+
+  <!-- 顶部极简学术导航栏（单色 Lucide SVG 图标，全站零 Emoji） -->
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand-mark" href="#overview" onclick="switchPage('overview'); return false;">
+        <div class="brand-monogram">Σ</div>
+        <div class="brand-text">
+          <span class="brand-title">AI 教学护栏统计评估平台</span>
+          <span class="brand-sub">Statistical Modeling · 2026</span>
+        </div>
+      </a>
+
+      <nav class="primary-nav" aria-label="主导航">
+        <button class="nav-btn active" data-page="overview">
+          <svg viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+          <span>概览与发现</span>
+        </button>
+        <button class="nav-btn" data-page="eda">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+          <span>数据探索</span>
+        </button>
+        <button class="nav-btn" data-page="inference">
+          <svg viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6l-4.5 9A2 2 0 0 0 7.3 21h9.4a2 2 0 0 0 1.8-3L14 9V3"/></svg>
+          <span>预处理与推断</span>
+        </button>
+        <button class="nav-btn" data-page="regression">
+          <svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>回归与混合效应</span>
+        </button>
+        <button class="nav-btn" data-page="classification">
+          <svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="2.5"/><circle cx="19" cy="6" r="2.5"/><circle cx="19" cy="18" r="2.5"/><path d="M7.3 11 16.7 7"/><path d="M7.3 13 16.7 17"/></svg>
+          <span>分类与贝叶斯网</span>
+        </button>
+        <button class="nav-btn" data-page="simulator">
+          <svg viewBox="0 0 24 24"><line x1="4" y1="21" x2="4" y2="14"/><line x1="4" y1="10" x2="4" y2="3"/><line x1="12" y1="21" x2="12" y2="12"/><line x1="12" y1="8" x2="12" y2="3"/><line x1="20" y1="21" x2="20" y2="16"/><line x1="20" y1="12" x2="20" y2="3"/><line x1="2" y1="14" x2="6" y2="14"/><line x1="10" y1="8" x2="14" y2="8"/><line x1="18" y1="16" x2="22" y2="16"/></svg>
+          <span>护栏决策模拟器</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- ================= PAGE 1: 概览与核心发现 ================= -->
+    <section id="page-overview" class="page-section active">
+      <div class="masthead">
+        <div class="kicker">EMPIRICAL STUDY · STATISTICAL ANALYSIS &amp; MODELING (2026)</div>
+        <h1>AI 辅助学习的“拐杖效应”：统计建模、因果推断与教学护栏评估</h1>
+        <p class="lead">
+          生成式人工智能显著提升了学生练习阶段的即时表现，但这种繁荣究竟源于真实的知识内化，还是认知卸载造成的“能力错觉”？
+          本项目基于大规模高中数学课堂随机对照实验数据，通过 R 统计建模体系（数据质量治理、双因素方差分析、多层线性混合效应模型、逻辑回归优势比分析与贝叶斯因果网络）定量揭示无护栏 AI 的学习代价，并构建可落地的教学护栏仿真平台。
+        </p>
+        <div class="meta-strip" id="overview-meta"></div>
+      </div>
+
+      <div class="kpi-strip" id="overview-kpis"></div>
+
+      <div class="grid-2-wide-left">
+        <div class="figure-card">
+          <div class="figure-header">
+            <div class="figure-num">Figure 1.1</div>
+            <h3 class="figure-title">练习期暴涨与撤 AI 后的“拐杖断崖”</h3>
+            <p class="figure-subtitle">对比三组学生在辅助练习（Phase 2）与撤除 AI 独立考试（Phase 3）中的平均得分率轨迹</p>
+          </div>
+          <div id="plot-ov-slope" class="plot-box"></div>
+          <div class="figure-footer">
+            <span>主分析样本：普通班 Honors = 0（n = 2,898 条观测 / 839 名学生）</span>
+            <span>统计引擎：R 4.6.1 实算</span>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <div class="figure-header">
+            <div class="figure-num">Figure 1.2</div>
+            <h3 class="figure-title">主观自我感知与“能力错觉”</h3>
+            <p class="figure-subtitle">三组学生对学习收获、自评考试表现与练习价值的 Likert 问卷均分（1–5 分）</p>
+          </div>
+          <div id="plot-ov-perception" class="plot-box"></div>
+          <div class="figure-footer">
+            <span>经清洗修复后的有序认知问卷指标</span>
+            <span>误差来源：主观评估 vs 客观得分</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-2" id="overview-callouts"></div>
+    </section>
+
+    <!-- ================= PAGE 2: 数据探索与可视化 ================= -->
+    <section id="page-eda" class="page-section">
+      <div class="section-header">
+        <div class="kicker">SECTION 02 · EXPLORATORY DATA ANALYSIS</div>
+        <h2>数据探索与多维可视化分析</h2>
+        <p>交互式筛选实验样本范围、年级与场次，探索三组得分分布特征、不同学业基础学生的异质性分化以及多变量相关性结构。</p>
+      </div>
+
+      <div class="control-bar">
+        <div class="control-group">
+          <span class="control-label">样本范围</span>
+          <div class="segmented" id="eda-scope-seg">
+            <button class="seg-btn active" data-val="main">普通班主样本 (n = 2,898)</button>
+            <button class="seg-btn" data-val="all">全样本含重点班 (n = 3,254)</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">年级筛选 (Year)</span>
+          <div class="chip-group" id="eda-year-chips">
+            <button class="chip-btn active" data-val="9">9 年级</button>
+            <button class="chip-btn active" data-val="10">10 年级</button>
+            <button class="chip-btn active" data-val="11">11 年级</button>
+          </div>
+        </div>
+        <div class="control-group">
+          <span class="control-label">实验场次 (Session)</span>
+          <div class="chip-group" id="eda-session-chips">
+            <button class="chip-btn active" data-val="1">S1</button>
+            <button class="chip-btn active" data-val="2">S2</button>
+            <button class="chip-btn active" data-val="3">S3</button>
+            <button class="chip-btn active" data-val="4">S4</button>
+          </div>
+        </div>
+        <div class="control-group" style="margin-left:auto;">
+          <span class="control-label">当前视图样本</span>
+          <div id="eda-sample-badge" style="font-size:13.5px;font-weight:600;color:var(--accent-oxford);padding:5px 0;">加载中…</div>
+        </div>
+      </div>
+
+      <div class="subtabs" data-group="eda">
+        <button class="subtab-btn active" data-tab="eda-dist">分布形态与五数概括</button>
+        <button class="subtab-btn" data-tab="eda-het">异质性分析与非线性趋势</button>
+        <button class="subtab-btn" data-tab="eda-corr">相关性矩阵与强弱排行</button>
+      </div>
+
+      <div id="eda-dist" class="subtab-pane active">
+        <div class="control-bar" style="padding:12px 18px;">
+          <div class="control-group" style="flex-direction:row;align-items:center;gap:12px;">
+            <span class="control-label" style="margin:0;">探索核心指标：</span>
+            <select id="eda-metric-select" class="academic-select">
+              <option value="Part3Tot">Part 3 独立考试得分率 (Part3Tot)</option>
+              <option value="Part2Tot">Part 2 辅助练习得分率 (Part2Tot)</option>
+              <option value="crutch_gap">AI 拐杖落差 (Part2 − Part3)</option>
+              <option value="illusion_gap">能力错觉指数 (Z_自评 − Z_实考)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 2.1</div>
+              <h3 class="figure-title" id="eda-vio-title">分组小提琴与箱线分布图</h3>
+              <p class="figure-subtitle">箱体标示四分位距（IQR）与中位数，外廓反映核密度形状</p>
+            </div>
+            <div id="plot-eda-violin" class="plot-box"></div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 2.2</div>
+              <h3 class="figure-title" id="eda-hist-title">分组概率密度直方图叠加对比</h3>
+              <p class="figure-subtitle">观察分布偏态、峰度与高分段尾部变化</p>
+            </div>
+            <div id="plot-eda-hist" class="plot-box"></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 2.1</div>
+            <h4>当前筛选条件下的分组描述统计量（五数概括）</h4>
+          </div>
+          <div id="table-eda-summary"></div>
+        </div>
+        <div class="callout">
+          <div class="callout-title">分布探索核心结论</div>
+          <ul>
+            <li><b>辅助练习期（Part 2）显著分化：</b>带护栏 Tutor 组中位数高达 0.80，无护栏 GPT 组居中，无 AI 对照组集中于低分段。</li>
+            <li><b>独立考试期（Part 3）反转：</b>无护栏 GPT 组分布整体左移、均分跌至三组最低（0.287），高分段尾部明显收缩。</li>
+            <li><b>AI 拐杖落差（Part2 − Part3）：</b>仅无 AI 对照组均值为负（−0.038，实现练习向独立作答的正向迁移）；带护栏 Tutor 守住了独立考试底线（0.316 ≈ 对照组 0.321）。</li>
+          </ul>
+        </div>
+      </div>
+
+      <div id="eda-het" class="subtab-pane">
+        <div class="grid-2">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 2.3</div>
+              <h3 class="figure-title">不同既往 GPA 基础层次下的独立考试表现</h3>
+              <p class="figure-subtitle">柱内数值为各组均分，黑色误差棒表示 95% 置信区间</p>
+            </div>
+            <div id="plot-eda-tier" class="plot-box"></div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 2.4</div>
+              <h3 class="figure-title">普通班（Honors = 0）与重点班（Honors = 1）跨群体对比</h3>
+              <p class="figure-subtitle">验证无护栏 AI 负面效应在不同生源层次中的一致性</p>
+            </div>
+            <div id="plot-eda-honors" class="plot-box"></div>
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-header">
+            <div class="figure-num">Figure 2.5</div>
+            <h3 class="figure-title">既往 GPA 与独立考试得分率的非线性关系（二次多项式拟合）</h3>
+            <p class="figure-subtitle">GPA &gt; 0.85 后独立考试得分率呈明显上凹加速趋势，且无护栏曲线在中高分段系统性低于对照组与护栏组</p>
+          </div>
+          <div id="plot-eda-poly" class="plot-box"></div>
+        </div>
+      </div>
+
+      <div id="eda-corr" class="subtab-pane">
+        <div class="control-bar" style="padding:12px 18px;">
+          <div class="control-group" style="flex-direction:row;align-items:center;gap:14px;">
+            <span class="control-label" style="margin:0;">相关系数类型（第 8 讲）：</span>
+            <div class="segmented" id="corr-method-seg">
+              <button class="seg-btn active" data-val="pearson">Pearson 线性相关 (r)</button>
+              <button class="seg-btn" data-val="spearman">Spearman 等级相关 (ρ)</button>
+            </div>
+          </div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-header">
+            <div class="figure-num">Figure 2.6</div>
+            <h3 class="figure-title" id="corr-hm-title">13 个核心变量的相关系数矩阵</h3>
+            <p class="figure-subtitle">单元格标注相关系数及显著性水平（* p &lt; 0.05，** p &lt; 0.01，*** p &lt; 0.001）</p>
+          </div>
+          <div id="plot-corr-heatmap" class="plot-box"></div>
+        </div>
+        <div class="figure-card">
+          <div class="figure-header">
+            <div class="figure-num">Figure 2.7</div>
+            <h3 class="figure-title">各预测特征与独立考试成绩的相关性强弱排序</h3>
+            <p class="figure-subtitle">绿色表示正向相关，砖红色表示负向相关</p>
+          </div>
+          <div id="plot-corr-rank" class="plot-box"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 3: 数据预处理与统计检验 ================= -->
+    <section id="page-inference" class="page-section">
+      <div class="section-header">
+        <div class="kicker">SECTION 03 · DATA HYGIENE &amp; STATISTICAL INFERENCE</div>
+        <h2>数据预处理成果与统计假设检验</h2>
+        <p>完整呈现原始实验数据的真实脏值治理、mice 多重插补分布一致性验证、1.5 × IQR 异常值缩尾、随机化平衡检验、参数/非参数双轨假设检验及单/双因素方差分析（ANOVA）。</p>
+      </div>
+
+      <div class="subtabs" data-group="inf">
+        <button class="subtab-btn active" data-tab="inf-prep">脏数据治理、缺失插补与异常值</button>
+        <button class="subtab-btn" data-tab="inf-tests">随机平衡检验与两两假设检验</button>
+        <button class="subtab-btn" data-tab="inf-anova">单/双因素 ANOVA 与交互作用</button>
+      </div>
+
+      <div id="inf-prep" class="subtab-pane active">
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 3.1</div>
+            <h4>原始实验数据质检：6 大类真实脏值审计与修复清单（累计修复 749+ 条问卷脏值）</h4>
+          </div>
+          <div id="table-dirty-audit"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 3.1</div>
+              <h3 class="figure-title">清洗伪缺失符号后的各变量缺失比例</h3>
+              <p class="figure-subtitle">结合 mice::md.pattern() 缺失模式诊断与 PMM 多重插补</p>
+            </div>
+            <div id="plot-missing-bar" class="plot-box"></div>
+            <div id="imputation-note" class="figure-footer"></div>
+          </div>
+
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 3.2</div>
+              <h3 class="figure-title">工作日自报学习时长异常极值（最大 13h）缩尾对比</h3>
+              <p class="figure-subtitle">基于 1.5 × IQR 箱线图法检出并执行上界 Winsorize 缩尾（上限 6 小时）</p>
+            </div>
+            <div id="plot-outlier-box" class="plot-box"></div>
+            <div class="figure-footer">
+              <span>原始 IQR 上界 = 3.5h（异常点 232 条，8.01%）</span>
+              <span>保留全部样本同时抑制极端杠杆值</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 3.2</div>
+            <h4>主要连续变量 1.5 × IQR 异常值检测汇总表（主样本 n = 2,898）</h4>
+          </div>
+          <div id="table-outlier-summary"></div>
+        </div>
+      </div>
+
+      <div id="inf-tests" class="subtab-pane">
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 3.3</div>
+            <h4>实验前基线协变量随机化平衡性检验（单因素 ANOVA 与卡方独立性检验）</h4>
+          </div>
+          <div id="table-balance"></div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption" style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+            <div>
+              <div class="table-num">Table 3.4</div>
+              <h4>三组两两参数与非参数双轨假设检验（Welch t 检验 + Wilcoxon 秩和检验 + Cohen's d）</h4>
+            </div>
+            <select id="pw-metric-filter" class="academic-select" style="min-width:220px;">
+              <option value="ALL">显示全部 6 项核心指标</option>
+            </select>
+          </div>
+          <div id="table-pairwise"></div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 3.5</div>
+            <h4>核心连续变量分布形态与正态性检验（Shapiro-Wilk &amp; Kolmogorov-Smirnov 检验，第 5 讲）</h4>
+          </div>
+          <div id="table-dist-norm"></div>
+        </div>
+      </div>
+
+      <div id="inf-anova" class="subtab-pane">
+        <div class="control-bar" style="padding:12px 18px;">
+          <div class="control-group" style="flex-direction:row;align-items:center;gap:12px;">
+            <span class="control-label" style="margin:0;">选择方差分析模型：</span>
+            <select id="anova-model-select" class="academic-select" style="min-width:440px;"></select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 3.6</div>
+            <h4 id="anova-table-title">方差分析（ANOVA）标准分解表</h4>
+          </div>
+          <div id="table-anova"></div>
+          <div id="anova-extra-note" style="margin-top:10px;font-size:12.5px;color:var(--ink-muted);"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 3.3</div>
+              <h3 class="figure-title">Part 3 独立考试：Tukey HSD 事后多重比较</h3>
+              <p class="figure-subtitle">水平线段表示 95% 家族误差校正置信区间，跨过 0 虚线表示差异不显著</p>
+            </div>
+            <div id="plot-tukey" class="plot-box"></div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 3.4</div>
+              <h3 class="figure-title">双因素交互作用折线图：AI 分组 × 既往 GPA 层次</h3>
+              <p class="figure-subtitle">观察不同学业基础层次下三种 AI 策略的斜率与差距变化</p>
+            </div>
+            <div id="plot-anova-inter" class="plot-box"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 4: 回归与混合效应 ================= -->
+    <section id="page-regression" class="page-section">
+      <div class="section-header">
+        <div class="kicker">SECTION 04 · REGRESSION &amp; MIXED-EFFECTS MODELING</div>
+        <h2>五阶回归模型进化、混合效应（LMM）与诊断检验</h2>
+        <p>遵循按学生 ID 分组 5 折交叉验证防泄露框架，由固定效应基准 OLS（R1）逐步演进至 AIC 优化、二次多项式与双层随机截距混合效应模型（R5），并执行全套回归假设诊断。</p>
+      </div>
+
+      <div class="subtabs" data-group="reg">
+        <button class="subtab-btn active" data-tab="reg-comp">五阶模型优化对比</button>
+        <button class="subtab-btn" data-tab="reg-params">核心参数表、LMM 方差分解与稳健性</button>
+        <button class="subtab-btn" data-tab="reg-diag">回归诊断 4 合 1 与 VIF 共线性</button>
+      </div>
+
+      <div id="reg-comp" class="subtab-pane active">
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 4.1</div>
+            <h4>独立考试成绩（Part3Tot）五阶回归模型性能与 5 折按学生分组交叉验证对比表</h4>
+          </div>
+          <div id="table-reg-comp"></div>
+        </div>
+
+        <div class="grid-2">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 4.1</div>
+              <h3 class="figure-title">模型逐级优化轨迹：AIC 信息准则持续下降</h3>
+              <p class="figure-subtitle">双层混合效应模型 LMM 相对基准 OLS 将 AIC 大幅压低 193.3 分</p>
+            </div>
+            <div id="plot-reg-aic" class="plot-box"></div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 4.2</div>
+              <h3 class="figure-title">泛化能力对比：按学生分组 5 折交叉验证</h3>
+              <p class="figure-subtitle">上方曲线为 CV RMSE（左轴，越小越优），下方曲线为 CV R²（右轴，越大越优）</p>
+            </div>
+            <div id="plot-reg-cv" class="plot-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="reg-params" class="subtab-pane">
+        <div class="control-bar" style="padding:12px 18px;">
+          <div class="control-group" style="flex-direction:row;align-items:center;gap:14px;">
+            <span class="control-label" style="margin:0;">切换回归模型系数表：</span>
+            <div class="segmented" id="reg-model-seg">
+              <button class="seg-btn active" data-val="r1">R1 基准 OLS</button>
+              <button class="seg-btn" data-val="r3">R3 AIC 逐步</button>
+              <button class="seg-btn" data-val="r4">R4 多项式交互</button>
+              <button class="seg-btn" data-val="r5">R5 混合效应 LMM</button>
+              <button class="seg-btn" data-val="crutch">拐杖落差回归</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="reg-param-content"></div>
+
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 4.3</div>
+            <h4>多场景稳健性敏感性分析（剔除未合规场次、纳入重点班全样本及 LMM 控制对比）</h4>
+          </div>
+          <div id="table-robustness"></div>
+        </div>
+      </div>
+
+      <div id="reg-diag" class="subtab-pane">
+        <div class="figure-card">
+          <div class="figure-header">
+            <div class="figure-num">Figure 4.4</div>
+            <h3 class="figure-title">R3 优化模型回归诊断 4 合 1 视图（对应 R plot(fit)）</h3>
+            <p class="figure-subtitle">依次检验线性与零均值假设、残差正态性（Q-Q）、同方差性（Scale-Location）及强影响点（Cook's Distance）</p>
+          </div>
+          <div id="plot-reg-diag4" class="plot-box"></div>
+        </div>
+
+        <div class="grid-2-wide-left">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 4.5</div>
+              <h3 class="figure-title">自变量多重共线性检验（car::vif）</h3>
+              <p class="figure-subtitle">所有核心解释变量方差膨胀因子均远低于警戒线 VIF = 5</p>
+            </div>
+            <div id="plot-reg-vif" class="plot-box"></div>
+          </div>
+          <div id="reg-diag-summary"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 5: 分类与贝叶斯网络 ================= -->
+    <section id="page-classification" class="page-section">
+      <div class="section-header">
+        <div class="kicker">SECTION 05 · CLASSIFICATION, ODDS RATIOS &amp; BAYESIAN NETWORK</div>
+        <h2>高危分类预警、优势比（OR）与贝叶斯因果网络</h2>
+        <p id="clf-header-sub">按学生 ID 80/20 防泄露切分，预警撤 AI 后独立考试未达标高危学生（Part3Tot &lt; 0.30），并通过贝叶斯因果图（bnlearn）揭示练习虚假高分陷阱。</p>
+      </div>
+
+      <div class="subtabs" data-group="clf">
+        <button class="subtab-btn active" data-tab="clf-roc">多模型对比与 ROC/AUC</button>
+        <button class="subtab-btn" data-tab="clf-thresh">交互式阈值调优与混淆矩阵</button>
+        <button class="subtab-btn" data-tab="clf-or">优势比 (OR) 森林图与辛普森悖论</button>
+        <button class="subtab-btn" data-tab="clf-bn">贝叶斯因果网络 DAG 与反事实推断</button>
+      </div>
+
+      <div id="clf-roc" class="subtab-pane active">
+        <div class="table-wrap">
+          <div class="table-caption">
+            <div class="table-num">Table 5.1</div>
+            <h4>6 大分类模型独立测试集性能对比（课程核心统计模型 vs 扩展随机森林基准）</h4>
+          </div>
+          <div id="table-clf-comp"></div>
+        </div>
+
+        <div class="grid-2-wide-left">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 5.1</div>
+              <h3 class="figure-title">多模型独立测试集 ROC 曲线与 AUC 对比</h3>
+              <p class="figure-subtitle">课内可解释逻辑回归（0.8197）反超 300 棵树随机森林（0.8098）；课中实时预警达 0.8529</p>
+            </div>
+            <div id="plot-roc" class="plot-box"></div>
+          </div>
+          <div id="clf-roc-insight"></div>
+        </div>
+      </div>
+
+      <div id="clf-thresh" class="subtab-pane">
+        <div class="control-bar" style="justify-content:space-between;">
+          <div style="flex:1;min-width:300px;max-width:680px;">
+            <div class="slider-top">
+              <label for="thresh-slider">拖动分类概率截断阈值（实时重算独立测试集混淆矩阵与评估指标）</label>
+              <span class="slider-val" id="thresh-val-display">0.46</span>
+            </div>
+            <input type="range" id="thresh-slider" class="academic-range" min="0.10" max="0.90" step="0.02" value="0.46" />
+          </div>
+          <div id="youden-badge" style="font-size:13px;color:var(--ink-secondary);background:var(--bg-subtle);padding:10px 14px;border-radius:4px;border:1px solid var(--border-light);"></div>
+        </div>
+
+        <div class="kpi-strip" id="thresh-kpis"></div>
+
+        <div class="grid-2">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 5.2</div>
+              <h3 class="figure-title" id="cm-title">当前截断阈值下的测试集混淆矩阵</h3>
+              <p class="figure-subtitle">教学预警场景应着重降低漏报高危（FN）、提高召回率（Recall）</p>
+            </div>
+            <div id="plot-cm" class="plot-box"></div>
+          </div>
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 5.3</div>
+              <h3 class="figure-title">截断阈值对 Recall / Specificity / F1 与约登指数的动态影响</h3>
+              <p class="figure-subtitle">垂直实线为当前阈值，琥珀点线标示训练集约登最优截断点</p>
+            </div>
+            <div id="plot-thresh-curve" class="plot-box"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="clf-or" class="subtab-pane">
+        <div id="confounding-callout"></div>
+
+        <div class="control-bar" style="padding:12px 18px;">
+          <div class="control-group" style="flex-direction:row;align-items:center;gap:14px;">
+            <span class="control-label" style="margin:0;">优势比模型视图：</span>
+            <div class="segmented" id="or-source-seg">
+              <button class="seg-btn active" data-val="pre">课前策略规划逻辑回归 (C2)</button>
+              <button class="seg-btn" data-val="inclass">课中实时预警逻辑回归 (C5)</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2-wide-left">
+          <div class="figure-card">
+            <div class="figure-header">
+              <div class="figure-num">Figure 5.4</div>
+              <h3 class="figure-title">核心预测因子的优势比（OR = exp β）森林图</h3>
+              <p class="figure-subtitle">对数坐标含 95% 置信区间：砖红为显著促风险因子（OR &gt; 1），青绿为显著保护因子（OR &lt; 1）</p>
+            </div>
+            <div id="plot-or-forest" class="plot-box"></div>
+          </div>
+          <div class="table-wrap" style="margin-bottom:0;">
+            <div class="table-caption">
+              <div class="table-num">Table 5.2</div>
+              <h4>逻辑回归参数估计与优势比（OR）明细表</h4>
+            </div>
+            <div id="table-or-detail"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="clf-bn" class="subtab-pane">
+        <div class="figure-card">
+          <div class="figure-header">
+            <div class="figure-num">Figure 5.5</div>
+            <h3 class="figure-title">学生学习依赖贝叶斯因果网络（DAG）</h3>
+            <p class="figure-subtitle">基于 R bnlearn::hc()（BIC 评分）与 200 次 Bootstrap 重抽样学习得到；实线标示边置信强度，砖红虚线为实验因果先验边</p>
+          </div>
+          <div class="dag-svg-wrap" id="bn-dag-svg"></div>
+          <div class="figure-footer">
+            <span id="bn-meta-foot"></span>
+            <span>因果黑名单：未来结局不指向基线特征，随机分配组别具备外生性</span>
+          </div>
+        </div>
+
+        <div class="control-bar">
+          <div class="control-group">
+            <span class="control-label">给定既往 GPA 层次</span>
+            <select id="bn-gpa" class="academic-select">
+              <option value="Low">低基础 (GPA &lt; 0.78)</option>
+              <option value="Mid" selected>中基础 (0.78 ~ 0.89)</option>
+              <option value="High">高基础 (GPA &gt; 0.89)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <span class="control-label">给定学习习惯强度</span>
+            <select id="bn-habit" class="academic-select">
+              <option value="Weak" selected>一般 / 偏弱</option>
+              <option value="Strong">良好（高作业 + 规律学习）</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <span class="control-label">给定 Part 2 练习表现（证据观测）</span>
+            <select id="bn-prac" class="academic-select">
+              <option value="Any">不限定（课前先验推断）</option>
+              <option value="Low">练习低分 (&lt; 35%)</option>
+              <option value="Mid">练习中等 (35% ~ 70%)</option>
+              <option value="High" selected>练习高分 (≥ 70%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="kpi-strip kpi-strip-3" id="bn-query-kpis"></div>
+
+        <div class="callout callout-warn">
+          <div class="callout-title">反事实推断关键发现：“练习虚假高分陷阱”</div>
+          <p style="margin:0;">
+            当观测到一名<b>中基础学生在 Part 2 练习中取得高分（≥ 70%）</b>时：若其属于<b>无 AI 对照组</b>，撤除资料后独立考试未达标高危概率仅为 <b>9.5%</b>（练习高分等同于真实掌握）；
+            但若其使用<b>无护栏 GPT Base</b>，独立考砸的高危概率竟高达 <b>52.0%</b>（超过对照组的 <b>5 倍</b>）。这表明在无护栏 AI 环境下，仅凭平时练习分数判断掌握程度已完全失效。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PAGE 6: 实际应用——AI 教学护栏模拟器 ================= -->
+    <section id="page-simulator" class="page-section">
+      <div class="section-header">
+        <div class="kicker">SECTION 06 · DECISION SUPPORT PROTOTYPE</div>
+        <h2>实际应用：AI 教学护栏模拟器与学生风险预警工具</h2>
+        <p>面向一线教师与教学管理者：输入目标学生画像，后台实时调用 R 拟合的精确回归系数、协方差矩阵（95% CI）、逻辑回归模型与贝叶斯网络，横向仿真三种 AI 教学策略的定量后果并生成定制干预建议。</p>
+      </div>
+
+      <div class="grid-sim">
+        <aside class="param-panel">
+          <h3>学生画像参数配置</h3>
+
+          <div class="slider-field">
+            <div class="slider-top"><label for="sim-gpa">既往 GPA（折算 0.45 ~ 0.98）</label><span class="slider-val" id="val-gpa">0.82</span></div>
+            <input type="range" id="sim-gpa" class="academic-range" min="0.45" max="0.98" step="0.01" value="0.82" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-top"><label for="sim-hw">数学作业完成度（1 ~ 4 档）</label><span class="slider-val" id="val-hw">3</span></div>
+            <input type="range" id="sim-hw" class="academic-range" min="1" max="4" step="1" value="3" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-top"><label for="sim-study">工作日日均学习时长（小时）</label><span class="slider-val" id="val-study">2.0</span></div>
+            <input type="range" id="sim-study" class="academic-range" min="0" max="6" step="0.5" value="2.0" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-top"><label for="sim-enjoy">数学课堂喜爱度（0 ~ 4 分）</label><span class="slider-val" id="val-enjoy">2</span></div>
+            <input type="range" id="sim-enjoy" class="academic-range" min="0" max="4" step="1" value="2" />
+          </div>
+
+          <div class="slider-field">
+            <div class="slider-top"><label for="sim-edu">家长受教育程度（0 ~ 8，7 = 本科）</label><span class="slider-val" id="val-edu">7</span></div>
+            <input type="range" id="sim-edu" class="academic-range" min="0" max="8" step="1" value="7" />
+          </div>
+
+          <div class="control-group" style="margin-top:14px;">
+            <span class="control-label">所在年级</span>
+            <select id="sim-year" class="academic-select" style="width:100%;min-width:0;">
+              <option value="9">高一 / 9 年级</option>
+              <option value="10" selected>高二 / 10 年级</option>
+              <option value="11">高三 / 11 年级</option>
+            </select>
+          </div>
+
+          <div class="form-row-2">
+            <div class="control-group">
+              <span class="control-label">性别</span>
+              <select id="sim-female" class="academic-select">
+                <option value="0" selected>男</option>
+                <option value="1">女</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <span class="control-label">校外私教</span>
+              <select id="sim-tut" class="academic-select">
+                <option value="0" selected>否</option>
+                <option value="1">是</option>
+              </select>
+            </div>
+          </div>
+        </aside>
+
+        <div>
+          <div class="kpi-strip kpi-strip-3" id="sim-kpis"></div>
+
+          <div class="grid-2">
+            <div class="figure-card">
+              <div class="figure-header">
+                <div class="figure-num">Figure 6.1</div>
+                <h3 class="figure-title">预测得分：练习期 vs 独立考试</h3>
+                <p class="figure-subtitle">独立考试柱含 95% 置信区间误差棒</p>
+              </div>
+              <div id="plot-sim-scores" class="plot-box"></div>
+            </div>
+
+            <div class="figure-card">
+              <div class="figure-header">
+                <div class="figure-num">Figure 6.2</div>
+                <h3 class="figure-title">未达标高危概率：GLM vs 贝叶斯网络</h3>
+                <p class="figure-subtitle">黑色虚线为训练集约登最优风险预警线</p>
+              </div>
+              <div id="plot-sim-risk" class="plot-box"></div>
+            </div>
+          </div>
+
+          <div id="sim-advice"></div>
+        </div>
+      </div>
+
+      <div class="figure-card">
+        <div class="figure-header">
+          <div class="figure-num">Figure 6.3</div>
+          <h3 class="figure-title">GPA 敏感度仿真曲线：不同学业基础学生在三种 AI 策略下的预期独立考试表现</h3>
+          <p class="figure-subtitle">保持其余学习习惯不变，扫描既往 GPA（0.45 → 0.98）展现二次非线性与 AI × GPA 交互效应</p>
+        </div>
+        <div id="plot-sim-sens" class="plot-box"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>《统计分析与建模》（2026）期末项目 · 底层统计引擎 R 4.6.1 × 交互原型 Python Starlette + Plotly</span>
+      <span>开源实验数据引用：Bastani et al. (2025), <em>PNAS</em> · 本项目代码采用 MIT License</span>
+    </div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
