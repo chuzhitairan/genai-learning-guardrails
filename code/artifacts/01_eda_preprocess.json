@@ -1,0 +1,462 @@
+{
+  "dataset_overview": {
+    "raw_rows": 3255,
+    "raw_cols": 31,
+    "clean_all_rows": 3254,
+    "clean_main_rows": 2898,
+    "honors_rows": 356,
+    "n_students_all": 943,
+    "n_students_main": 839,
+    "n_classes_all": 50,
+    "n_classes_main": 44,
+    "n_teachers": 19,
+    "n_sessions": 4,
+    "n_non_complier_rows": 44,
+    "grader_na_dropped": 1,
+    "gpa_tier_cuts": [0.7828, 0.8886],
+    "high_risk_threshold": 0.3,
+    "high_risk_overall_pct": 54.42
+  },
+  "dirty_data_audit": [
+    {
+      "column": "Survey Q1 (自评学习收获)",
+      "issue_type": "拼写错误 / 大小写混乱 / 伪缺失",
+      "examples": "'A litttle' (528条拼写多t), 'moderately'/'quite a lot' 大小写不统一, '-' 伪缺失",
+      "affected_rows": 587,
+      "fix_action": "统一拼写与大小写，'-' 转为 NA，映射为 1~5 有序 Likert 分值"
+    },
+    {
+      "column": "Survey Q2 (自评考试表现)",
+      "issue_type": "乱码录入 / 大小写混乱 / 伪缺失",
+      "examples": "'Abı' (土耳其语乱码), 'Above Average'/'Below Average'/'Very Poorly' 大小写不统一, '-'",
+      "affected_rows": 123,
+      "fix_action": "乱码与 '-' 置为 NA，统一大小写后映射为 1~5 有序分值"
+    },
+    {
+      "column": "Survey Q3 (考试用时区间)",
+      "issue_type": "漏字笔误 / 伪缺失",
+      "examples": "'15-2 min' (漏打0), '-' 伪缺失",
+      "affected_rows": 9,
+      "fix_action": "修正为 '15-20 min'，'-' 转 NA，按区间中点数值化（分钟）"
+    },
+    {
+      "column": "Survey Q4 (练习有效性感知)",
+      "issue_type": "大小写混乱 / 伪缺失",
+      "examples": "'ineffective', 'neutral', 'somewhat ineffective' 首字母大小写不统一, '-'",
+      "affected_rows": 10,
+      "fix_action": "统一大小写，'-' 转 NA，映射为 1~5 有序 Likert 分值"
+    },
+    {
+      "column": "Survey Q5 (时间权衡偏好)",
+      "issue_type": "逆序笔误 / 伪缺失",
+      "examples": "'15-10 min' (起止写反), '-' 伪缺失",
+      "affected_rows": 20,
+      "fix_action": "修正为 '10-15 min'，'-' 转 NA，按区间中点数值化（分钟）"
+    },
+    {
+      "column": "Grader & gpa_prev",
+      "issue_type": "关键字段缺失",
+      "examples": "Grader 缺失 1 条；gpa_prev 缺失 54 条（主样本 50 条）",
+      "affected_rows": 55,
+      "fix_action": "剔除 1 条 Grader 缺失记录；对 gpa_prev 采用班级中位数+mice PMM 插补并做 KS 一致性检验"
+    }
+  ],
+  "missing_summary": [
+    {
+      "variable": "gpa_prev",
+      "missing_count": 54,
+      "missing_pct": 1.66,
+      "valid_count": 3200
+    },
+    {
+      "variable": "perceived_learning",
+      "missing_count": 267,
+      "missing_pct": 8.21,
+      "valid_count": 2987
+    },
+    {
+      "variable": "perceived_performance",
+      "missing_count": 276,
+      "missing_pct": 8.48,
+      "valid_count": 2978
+    },
+    {
+      "variable": "exam_duration_min",
+      "missing_count": 351,
+      "missing_pct": 10.79,
+      "valid_count": 2903
+    },
+    {
+      "variable": "perceived_value",
+      "missing_count": 329,
+      "missing_pct": 10.11,
+      "valid_count": 2925
+    },
+    {
+      "variable": "time_tradeoff_min",
+      "missing_count": 580,
+      "missing_pct": 17.82,
+      "valid_count": 2674
+    }
+  ],
+  "mice_top_patterns": [
+    {
+      "pattern_count": 2541,
+      "n_missing_vars": 0
+    },
+    {
+      "pattern_count": 233,
+      "n_missing_vars": 1
+    },
+    {
+      "pattern_count": 48,
+      "n_missing_vars": 1
+    },
+    {
+      "pattern_count": 26,
+      "n_missing_vars": 2
+    },
+    {
+      "pattern_count": 13,
+      "n_missing_vars": 1
+    },
+    {
+      "pattern_count": 36,
+      "n_missing_vars": 2
+    },
+    {
+      "pattern_count": 3,
+      "n_missing_vars": 2
+    },
+    {
+      "pattern_count": 10,
+      "n_missing_vars": 3
+    }
+  ],
+  "imputation_check": {
+    "n_imputed_all": 54,
+    "n_imputed_main": 50,
+    "raw_mean": 0.81908,
+    "raw_sd": 0.10846,
+    "raw_median": 0.83735,
+    "imp_mean": 0.82037,
+    "imp_sd": 0.10834,
+    "imp_median": 0.83841,
+    "ks_statistic": 0.00626,
+    "ks_pvalue": 1
+  },
+  "outlier_report": [
+    {
+      "variable": "n_weekday_study_hours",
+      "label": "工作日每日学习时长(小时)",
+      "q1": 1,
+      "median": 1,
+      "q3": 2,
+      "iqr": 1,
+      "lower_bound": -0.5,
+      "upper_bound": 3.5,
+      "min_val": 0,
+      "max_val": 13,
+      "n_outliers_low": 0,
+      "n_outliers_high": 232,
+      "n_outliers_total": 232,
+      "outlier_pct": 8.01
+    },
+    {
+      "variable": "n_weekend_study_hours",
+      "label": "周末每日学习时长(小时)",
+      "q1": 1,
+      "median": 2,
+      "q3": 4,
+      "iqr": 3,
+      "lower_bound": -3.5,
+      "upper_bound": 8.5,
+      "min_val": 0,
+      "max_val": 12,
+      "n_outliers_low": 0,
+      "n_outliers_high": 155,
+      "n_outliers_total": 155,
+      "outlier_pct": 5.35
+    },
+    {
+      "variable": "gpa_prev",
+      "label": "既往 GPA",
+      "q1": 0.7467,
+      "median": 0.8384,
+      "q3": 0.9075,
+      "iqr": 0.1608,
+      "lower_bound": 0.5055,
+      "upper_bound": 1.1487,
+      "min_val": 0.3846,
+      "max_val": 0.9947,
+      "n_outliers_low": 5,
+      "n_outliers_high": 0,
+      "n_outliers_total": 5,
+      "outlier_pct": 0.17
+    },
+    {
+      "variable": "Part2Tot",
+      "label": "Part 2 辅助练习得分率",
+      "q1": 0.2,
+      "median": 0.4,
+      "q3": 0.75,
+      "iqr": 0.55,
+      "lower_bound": -0.625,
+      "upper_bound": 1.575,
+      "min_val": 0,
+      "max_val": 1,
+      "n_outliers_low": 0,
+      "n_outliers_high": 0,
+      "n_outliers_total": 0,
+      "outlier_pct": 0
+    },
+    {
+      "variable": "Part3Tot",
+      "label": "Part 3 独立考试得分率",
+      "q1": 0.0734,
+      "median": 0.25,
+      "q3": 0.5,
+      "iqr": 0.4266,
+      "lower_bound": -0.5664,
+      "upper_bound": 1.1398,
+      "min_val": 0,
+      "max_val": 1,
+      "n_outliers_low": 0,
+      "n_outliers_high": 0,
+      "n_outliers_total": 0,
+      "outlier_pct": 0
+    }
+  ],
+  "group_stats_main": [
+    {
+      "group": "Control (无AI对照组)",
+      "n_obs": 1076,
+      "n_students": 320,
+      "part2_mean": 0.2838,
+      "part2_sd": 0.2873,
+      "part2_median": 0.2,
+      "part3_mean": 0.3214,
+      "part3_sd": 0.2768,
+      "part3_median": 0.2708,
+      "crutch_gap_mean": -0.0376,
+      "crutch_gap_sd": 0.2476,
+      "gpa_mean": 0.826,
+      "high_risk_rate": 53.07,
+      "severe_drop_rate": 8.46,
+      "perceived_learning_mean": 2.754,
+      "perceived_perf_mean": 2.547,
+      "perceived_value_mean": 2.784,
+      "illusion_gap_mean": -0.118
+    },
+    {
+      "group": "GPT Base (无护栏AI)",
+      "n_obs": 838,
+      "n_students": 242,
+      "part2_mean": 0.4737,
+      "part2_sd": 0.2575,
+      "part2_median": 0.4,
+      "part3_mean": 0.2869,
+      "part3_sd": 0.233,
+      "part3_median": 0.25,
+      "crutch_gap_mean": 0.1868,
+      "crutch_gap_sd": 0.301,
+      "gpa_mean": 0.8174,
+      "high_risk_rate": 56.44,
+      "severe_drop_rate": 35.32,
+      "perceived_learning_mean": 2.711,
+      "perceived_perf_mean": 2.581,
+      "perceived_value_mean": 2.788,
+      "illusion_gap_mean": 0.039
+    },
+    {
+      "group": "GPT Tutor (带护栏AI)",
+      "n_obs": 984,
+      "n_students": 277,
+      "part2_mean": 0.6686,
+      "part2_sd": 0.3093,
+      "part2_median": 0.75,
+      "part3_mean": 0.3155,
+      "part3_sd": 0.2809,
+      "part3_median": 0.25,
+      "crutch_gap_mean": 0.3532,
+      "crutch_gap_sd": 0.3574,
+      "gpa_mean": 0.8167,
+      "high_risk_rate": 54.17,
+      "severe_drop_rate": 56.3,
+      "perceived_learning_mean": 2.82,
+      "perceived_perf_mean": 2.742,
+      "perceived_value_mean": 3.039,
+      "illusion_gap_mean": 0.058
+    }
+  ],
+  "group_stats_honors": [
+    {
+      "group": "Control (无AI对照组)",
+      "n_obs": 94,
+      "n_students": 29,
+      "part2_mean": 0.6872,
+      "part2_sd": 0.2676,
+      "part2_median": 0.8,
+      "part3_mean": 0.653,
+      "part3_sd": 0.2434,
+      "part3_median": 0.6875,
+      "crutch_gap_mean": 0.0342,
+      "crutch_gap_sd": 0.2854,
+      "gpa_mean": 0.969,
+      "high_risk_rate": 10.64,
+      "severe_drop_rate": 15.96,
+      "perceived_learning_mean": 3.274,
+      "perceived_perf_mean": 3.458,
+      "perceived_value_mean": 3.487,
+      "illusion_gap_mean": -0.632
+    },
+    {
+      "group": "GPT Base (无护栏AI)",
+      "n_obs": 148,
+      "n_students": 40,
+      "part2_mean": 0.6145,
+      "part2_sd": 0.2239,
+      "part2_median": 0.6,
+      "part3_mean": 0.6271,
+      "part3_sd": 0.234,
+      "part3_median": 0.6059,
+      "crutch_gap_mean": -0.0126,
+      "crutch_gap_sd": 0.2664,
+      "gpa_mean": 0.9624,
+      "high_risk_rate": 12.16,
+      "severe_drop_rate": 12.16,
+      "perceived_learning_mean": 3.403,
+      "perceived_perf_mean": 3.248,
+      "perceived_value_mean": 3.361,
+      "illusion_gap_mean": -0.691
+    },
+    {
+      "group": "GPT Tutor (带护栏AI)",
+      "n_obs": 114,
+      "n_students": 35,
+      "part2_mean": 0.7224,
+      "part2_sd": 0.2931,
+      "part2_median": 0.8,
+      "part3_mean": 0.6627,
+      "part3_sd": 0.2267,
+      "part3_median": 0.6667,
+      "crutch_gap_mean": 0.0596,
+      "crutch_gap_sd": 0.3473,
+      "gpa_mean": 0.9642,
+      "high_risk_rate": 6.14,
+      "severe_drop_rate": 27.19,
+      "perceived_learning_mean": 3.33,
+      "perceived_perf_mean": 3.413,
+      "perceived_value_mean": 3.443,
+      "illusion_gap_mean": -0.68
+    }
+  ],
+  "tier_arm_stats": [
+    {
+      "gpa_tier": "低基础 (Bottom 33%)",
+      "arm_code": "control",
+      "arm_label": "Control (无AI对照组)",
+      "n": 352,
+      "part2_mean": 0.1555,
+      "part3_mean": 0.1633,
+      "part3_se": 0.0105,
+      "crutch_gap_mean": -0.0078,
+      "high_risk_rate": 80.97
+    },
+    {
+      "gpa_tier": "低基础 (Bottom 33%)",
+      "arm_code": "vanilla",
+      "arm_label": "GPT Base (无护栏AI)",
+      "n": 272,
+      "part2_mean": 0.4232,
+      "part3_mean": 0.1659,
+      "part3_se": 0.011,
+      "crutch_gap_mean": 0.2572,
+      "high_risk_rate": 77.94
+    },
+    {
+      "gpa_tier": "低基础 (Bottom 33%)",
+      "arm_code": "augmented",
+      "arm_label": "GPT Tutor (带护栏AI)",
+      "n": 342,
+      "part2_mean": 0.5991,
+      "part3_mean": 0.1607,
+      "part3_se": 0.011,
+      "crutch_gap_mean": 0.4384,
+      "high_risk_rate": 78.95
+    },
+    {
+      "gpa_tier": "中基础 (Middle 33%)",
+      "arm_code": "control",
+      "arm_label": "Control (无AI对照组)",
+      "n": 319,
+      "part2_mean": 0.2768,
+      "part3_mean": 0.3358,
+      "part3_se": 0.015,
+      "crutch_gap_mean": -0.059,
+      "high_risk_rate": 49.22
+    },
+    {
+      "gpa_tier": "中基础 (Middle 33%)",
+      "arm_code": "vanilla",
+      "arm_label": "GPT Base (无护栏AI)",
+      "n": 326,
+      "part2_mean": 0.4574,
+      "part3_mean": 0.2806,
+      "part3_se": 0.0117,
+      "crutch_gap_mean": 0.1768,
+      "high_risk_rate": 57.36
+    },
+    {
+      "gpa_tier": "中基础 (Middle 33%)",
+      "arm_code": "augmented",
+      "arm_label": "GPT Tutor (带护栏AI)",
+      "n": 321,
+      "part2_mean": 0.6645,
+      "part3_mean": 0.3209,
+      "part3_se": 0.015,
+      "crutch_gap_mean": 0.3436,
+      "high_risk_rate": 53.89
+    },
+    {
+      "gpa_tier": "高基础 (Top 33%)",
+      "arm_code": "control",
+      "arm_label": "Control (无AI对照组)",
+      "n": 405,
+      "part2_mean": 0.4009,
+      "part3_mean": 0.4475,
+      "part3_se": 0.0137,
+      "crutch_gap_mean": -0.0467,
+      "high_risk_rate": 31.85
+    },
+    {
+      "gpa_tier": "高基础 (Top 33%)",
+      "arm_code": "vanilla",
+      "arm_label": "GPT Base (无护栏AI)",
+      "n": 240,
+      "part2_mean": 0.5531,
+      "part3_mean": 0.4326,
+      "part3_se": 0.0151,
+      "crutch_gap_mean": 0.1205,
+      "high_risk_rate": 30.83
+    },
+    {
+      "gpa_tier": "高基础 (Top 33%)",
+      "arm_code": "augmented",
+      "arm_label": "GPT Tutor (带护栏AI)",
+      "n": 321,
+      "part2_mean": 0.7469,
+      "part3_mean": 0.475,
+      "part3_se": 0.0153,
+      "crutch_gap_mean": 0.2719,
+      "high_risk_rate": 28.04
+    }
+  ],
+  "gpt_error_summary": {
+    "n_problems": 57,
+    "avg_accuracy_pct": 50.88,
+    "avg_logical_error_pct": 41.58,
+    "avg_arithmetic_error_pct": 7.54,
+    "problems_with_any_error_pct": 82.46
+  }
+}

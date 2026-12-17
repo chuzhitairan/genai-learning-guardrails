@@ -1,0 +1,976 @@
+{
+  "distribution_tests": [
+    {
+      "variable": "Part2Tot",
+      "label": "Part 2 辅助练习得分率",
+      "n": 2898,
+      "mean": 0.4694,
+      "sd": 0.3294,
+      "median": 0.4,
+      "skewness": 0.1062,
+      "kurtosis": -1.1223,
+      "shapiro_W": 0.9219,
+      "shapiro_p": 0,
+      "ks_D": 0.1054,
+      "ks_p": 0,
+      "normal_conclusion": "偏离严格正态(大样本下结合非参数交叉验证)"
+    },
+    {
+      "variable": "Part3Tot",
+      "label": "Part 3 独立考试得分率",
+      "n": 2898,
+      "mean": 0.3094,
+      "sd": 0.2666,
+      "median": 0.25,
+      "skewness": 0.6949,
+      "kurtosis": -0.4387,
+      "shapiro_W": 0.9186,
+      "shapiro_p": 0,
+      "ks_D": 0.1229,
+      "ks_p": 0,
+      "normal_conclusion": "偏离严格正态(大样本下结合非参数交叉验证)"
+    },
+    {
+      "variable": "crutch_gap",
+      "label": "AI 拐杖落差 (Part2 - Part3)",
+      "n": 2898,
+      "mean": 0.16,
+      "sd": 0.3459,
+      "median": 0.125,
+      "skewness": 0.2958,
+      "kurtosis": -0.2988,
+      "shapiro_W": 0.9859,
+      "shapiro_p": 0,
+      "ks_D": 0.0808,
+      "ks_p": 0,
+      "normal_conclusion": "偏离严格正态(大样本下结合非参数交叉验证)"
+    },
+    {
+      "variable": "gpa_prev_imp",
+      "label": "既往 GPA",
+      "n": 2898,
+      "mean": 0.8204,
+      "sd": 0.1083,
+      "median": 0.8384,
+      "skewness": -0.6973,
+      "kurtosis": -0.1515,
+      "shapiro_W": 0.9497,
+      "shapiro_p": 0,
+      "ks_D": 0.1002,
+      "ks_p": 0,
+      "normal_conclusion": "偏离严格正态(大样本下结合非参数交叉验证)"
+    },
+    {
+      "variable": "perceived_learning",
+      "label": "自评学习收获 (1~5)",
+      "n": 2650,
+      "mean": 2.7638,
+      "sd": 1.205,
+      "median": 3,
+      "skewness": 0.1395,
+      "kurtosis": -0.8439,
+      "shapiro_W": 0.9103,
+      "shapiro_p": 0,
+      "ks_D": 0.1649,
+      "ks_p": 0,
+      "normal_conclusion": "偏离严格正态(大样本下结合非参数交叉验证)"
+    },
+    {
+      "variable": "perceived_performance",
+      "label": "自评考试表现 (1~5)",
+      "n": 2641,
+      "mean": 2.6225,
+      "sd": 1.2295,
+      "median": 3,
+      "skewness": 0.2894,
+      "kurtosis": -0.793,
+      "shapiro_W": 0.8977,
+      "shapiro_p": 0,
+      "ks_D": 0.1621,
+      "ks_p": 0,
+      "normal_conclusion": "偏离严格正态(大样本下结合非参数交叉验证)"
+    },
+    {
+      "variable": "illusion_gap",
+      "label": "能力错觉指数 (Z_感知 - Z_实考)",
+      "n": 2641,
+      "mean": -0.0137,
+      "sd": 1.1085,
+      "median": -0.1591,
+      "skewness": 0.2188,
+      "kurtosis": 0.4111,
+      "shapiro_W": 0.9908,
+      "shapiro_p": 0,
+      "ks_D": 0.0683,
+      "ks_p": 0,
+      "normal_conclusion": "偏离严格正态(大样本下结合非参数交叉验证)"
+    }
+  ],
+  "balance_tests": [
+    {
+      "variable": "gpa_prev_imp",
+      "label": "既往 GPA",
+      "test_type": "单因素 ANOVA (F检验)",
+      "control_mean": 0.826,
+      "gptbase_mean": 0.8174,
+      "gpttutor_mean": 0.8167,
+      "statistic": 2.3182,
+      "p_value": 0.0986,
+      "balanced": "平衡 (p >= 0.05)"
+    },
+    {
+      "variable": "education_parent",
+      "label": "家长受教育程度",
+      "test_type": "单因素 ANOVA (F检验)",
+      "control_mean": 6.3717,
+      "gptbase_mean": 6.1575,
+      "gpttutor_mean": 6.5061,
+      "statistic": 8.4127,
+      "p_value": 0.0002,
+      "balanced": "存在轻微差异 (回归中已控制)"
+    },
+    {
+      "variable": "weekday_study_win",
+      "label": "工作日学习时长(缩尾)",
+      "test_type": "单因素 ANOVA (F检验)",
+      "control_mean": 1.6301,
+      "gptbase_mean": 1.6419,
+      "gpttutor_mean": 1.7713,
+      "statistic": 3.2733,
+      "p_value": 0.038,
+      "balanced": "存在轻微差异 (回归中已控制)"
+    },
+    {
+      "variable": "weekend_study_win",
+      "label": "周末学习时长(缩尾)",
+      "test_type": "单因素 ANOVA (F检验)",
+      "control_mean": 2.9639,
+      "gptbase_mean": 2.8758,
+      "gpttutor_mean": 2.7687,
+      "statistic": 2.028,
+      "p_value": 0.1318,
+      "balanced": "平衡 (p >= 0.05)"
+    },
+    {
+      "variable": "math_hw_completion",
+      "label": "数学作业完成度",
+      "test_type": "单因素 ANOVA (F检验)",
+      "control_mean": 3.1115,
+      "gptbase_mean": 2.9642,
+      "gpttutor_mean": 3.0437,
+      "statistic": 6.0142,
+      "p_value": 0.0025,
+      "balanced": "存在轻微差异 (回归中已控制)"
+    },
+    {
+      "variable": "class_enjoyment",
+      "label": "课堂喜爱度",
+      "test_type": "单因素 ANOVA (F检验)",
+      "control_mean": 2.2268,
+      "gptbase_mean": 2.2243,
+      "gpttutor_mean": 2.2033,
+      "statistic": 0.1427,
+      "p_value": 0.867,
+      "balanced": "平衡 (p >= 0.05)"
+    },
+    {
+      "variable": "female",
+      "label": "女性比例",
+      "test_type": "卡方独立性检验 (Chi-square)",
+      "control_mean": 0.4554,
+      "gptbase_mean": 0.4654,
+      "gpttutor_mean": 0.4685,
+      "statistic": 0.3887,
+      "p_value": 0.8234,
+      "balanced": "平衡 (p >= 0.05)"
+    },
+    {
+      "variable": "private_tutorship",
+      "label": "接受校外私教比例",
+      "test_type": "卡方独立性检验 (Chi-square)",
+      "control_mean": 0.5771,
+      "gptbase_mean": 0.6551,
+      "gpttutor_mean": 0.6382,
+      "statistic": 14.1696,
+      "p_value": 0.0008,
+      "balanced": "存在轻微差异 (回归中已控制)"
+    },
+    {
+      "variable": "hw_help",
+      "label": "作业获得他人帮助比例",
+      "test_type": "卡方独立性检验 (Chi-square)",
+      "control_mean": 0.711,
+      "gptbase_mean": 0.6993,
+      "gpttutor_mean": 0.7439,
+      "statistic": 4.973,
+      "p_value": 0.0832,
+      "balanced": "平衡 (p >= 0.05)"
+    }
+  ],
+  "pairwise_tests": [
+    {
+      "metric": "Part2Tot",
+      "metric_label": "Part 2 辅助练习分",
+      "comparison": "GPT Base vs Control",
+      "mean_a": 0.4737,
+      "mean_b": 0.2838,
+      "diff": 0.1899,
+      "ci_low": 0.1654,
+      "ci_high": 0.2143,
+      "t_stat": 15.2093,
+      "t_p": 0,
+      "wilcox_p": 0,
+      "var_test_p": 0.000858,
+      "cohens_d": 0.6913,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "Part2Tot",
+      "metric_label": "Part 2 辅助练习分",
+      "comparison": "GPT Tutor vs Control",
+      "mean_a": 0.6686,
+      "mean_b": 0.2838,
+      "diff": 0.3848,
+      "ci_low": 0.359,
+      "ci_high": 0.4107,
+      "t_stat": 29.1813,
+      "t_p": 0,
+      "wilcox_p": 0,
+      "var_test_p": 0.017926,
+      "cohens_d": 1.2914,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "Part2Tot",
+      "metric_label": "Part 2 辅助练习分",
+      "comparison": "GPT Tutor vs GPT Base",
+      "mean_a": 0.6686,
+      "mean_b": 0.4737,
+      "diff": 0.195,
+      "ci_low": 0.1689,
+      "ci_high": 0.221,
+      "t_stat": 14.6817,
+      "t_p": 0,
+      "wilcox_p": 0,
+      "var_test_p": 0,
+      "cohens_d": 0.6802,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "Part3Tot",
+      "metric_label": "Part 3 独立考试分",
+      "comparison": "GPT Base vs Control",
+      "mean_a": 0.2869,
+      "mean_b": 0.3214,
+      "diff": -0.0345,
+      "ci_low": -0.0574,
+      "ci_high": -0.0117,
+      "t_stat": -2.9613,
+      "t_p": 0.003102,
+      "wilcox_p": 0.081301,
+      "var_test_p": 0,
+      "cohens_d": -0.1336,
+      "significant": "** (p<0.01)"
+    },
+    {
+      "metric": "Part3Tot",
+      "metric_label": "Part 3 独立考试分",
+      "comparison": "GPT Tutor vs Control",
+      "mean_a": 0.3155,
+      "mean_b": 0.3214,
+      "diff": -0.006,
+      "ci_low": -0.0301,
+      "ci_high": 0.0182,
+      "t_stat": -0.4838,
+      "t_p": 0.628587,
+      "wilcox_p": 0.478772,
+      "var_test_p": 0.637706,
+      "cohens_d": -0.0214,
+      "significant": "不显著"
+    },
+    {
+      "metric": "Part3Tot",
+      "metric_label": "Part 3 独立考试分",
+      "comparison": "GPT Tutor vs GPT Base",
+      "mean_a": 0.3155,
+      "mean_b": 0.2869,
+      "diff": 0.0286,
+      "ci_low": 0.005,
+      "ci_high": 0.0522,
+      "t_stat": 2.3738,
+      "t_p": 0.017711,
+      "wilcox_p": 0.328127,
+      "var_test_p": 0,
+      "cohens_d": 0.1099,
+      "significant": "* (p<0.05)"
+    },
+    {
+      "metric": "crutch_gap",
+      "metric_label": "AI 拐杖落差 (Part2-Part3)",
+      "comparison": "GPT Base vs Control",
+      "mean_a": 0.1868,
+      "mean_b": -0.0376,
+      "diff": 0.2244,
+      "ci_low": 0.1992,
+      "ci_high": 0.2496,
+      "t_stat": 17.4647,
+      "t_p": 0,
+      "wilcox_p": 0,
+      "var_test_p": 0,
+      "cohens_d": 0.8242,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "crutch_gap",
+      "metric_label": "AI 拐杖落差 (Part2-Part3)",
+      "comparison": "GPT Tutor vs Control",
+      "mean_a": 0.3532,
+      "mean_b": -0.0376,
+      "diff": 0.3908,
+      "ci_low": 0.364,
+      "ci_high": 0.4176,
+      "t_stat": 28.5915,
+      "t_p": 0,
+      "wilcox_p": 0,
+      "var_test_p": 0,
+      "cohens_d": 1.2811,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "crutch_gap",
+      "metric_label": "AI 拐杖落差 (Part2-Part3)",
+      "comparison": "GPT Tutor vs GPT Base",
+      "mean_a": 0.3532,
+      "mean_b": 0.1868,
+      "diff": 0.1664,
+      "ci_low": 0.1361,
+      "ci_high": 0.1966,
+      "t_stat": 10.7861,
+      "t_p": 0,
+      "wilcox_p": 0,
+      "var_test_p": 0,
+      "cohens_d": 0.5001,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "perceived_learning",
+      "metric_label": "自评学习收获",
+      "comparison": "GPT Base vs Control",
+      "mean_a": 2.7107,
+      "mean_b": 2.7538,
+      "diff": -0.0431,
+      "ci_low": -0.1564,
+      "ci_high": 0.0702,
+      "t_stat": -0.7455,
+      "t_p": 0.456081,
+      "wilcox_p": 0.505834,
+      "var_test_p": 0.366538,
+      "cohens_d": -0.0358,
+      "significant": "不显著"
+    },
+    {
+      "metric": "perceived_learning",
+      "metric_label": "自评学习收获",
+      "comparison": "GPT Tutor vs Control",
+      "mean_a": 2.8196,
+      "mean_b": 2.7538,
+      "diff": 0.0658,
+      "ci_low": -0.0437,
+      "ci_high": 0.1753,
+      "t_stat": 1.179,
+      "t_p": 0.238564,
+      "wilcox_p": 0.212385,
+      "var_test_p": 0.782982,
+      "cohens_d": 0.0542,
+      "significant": "不显著"
+    },
+    {
+      "metric": "perceived_learning",
+      "metric_label": "自评学习收获",
+      "comparison": "GPT Tutor vs GPT Base",
+      "mean_a": 2.8196,
+      "mean_b": 2.7107,
+      "diff": 0.1089,
+      "ci_low": -0.0066,
+      "ci_high": 0.2244,
+      "t_stat": 1.8488,
+      "t_p": 0.064664,
+      "wilcox_p": 0.064566,
+      "var_test_p": 0.530969,
+      "cohens_d": 0.0911,
+      "significant": "不显著"
+    },
+    {
+      "metric": "perceived_performance",
+      "metric_label": "自评考试表现",
+      "comparison": "GPT Base vs Control",
+      "mean_a": 2.5812,
+      "mean_b": 2.5473,
+      "diff": 0.034,
+      "ci_low": -0.0794,
+      "ci_high": 0.1473,
+      "t_stat": 0.5874,
+      "t_p": 0.557023,
+      "wilcox_p": 0.282146,
+      "var_test_p": 0.001217,
+      "cohens_d": 0.0279,
+      "significant": "不显著"
+    },
+    {
+      "metric": "perceived_performance",
+      "metric_label": "自评考试表现",
+      "comparison": "GPT Tutor vs Control",
+      "mean_a": 2.7416,
+      "mean_b": 2.5473,
+      "diff": 0.1943,
+      "ci_low": 0.0803,
+      "ci_high": 0.3083,
+      "t_stat": 3.3435,
+      "t_p": 0.000844,
+      "wilcox_p": 0.000393,
+      "var_test_p": 0.535241,
+      "cohens_d": 0.1541,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "perceived_performance",
+      "metric_label": "自评考试表现",
+      "comparison": "GPT Tutor vs GPT Base",
+      "mean_a": 2.7416,
+      "mean_b": 2.5812,
+      "diff": 0.1603,
+      "ci_low": 0.045,
+      "ci_high": 0.2757,
+      "t_stat": 2.7256,
+      "t_p": 0.006487,
+      "wilcox_p": 0.009867,
+      "var_test_p": 0.009653,
+      "cohens_d": 0.1338,
+      "significant": "** (p<0.01)"
+    },
+    {
+      "metric": "illusion_gap",
+      "metric_label": "能力错觉指数",
+      "comparison": "GPT Base vs Control",
+      "mean_a": 0.0392,
+      "mean_b": -0.1183,
+      "diff": 0.1575,
+      "ci_low": 0.0553,
+      "ci_high": 0.2596,
+      "t_stat": 3.0233,
+      "t_p": 0.002538,
+      "wilcox_p": 0.000876,
+      "var_test_p": 0.280489,
+      "cohens_d": 0.1451,
+      "significant": "** (p<0.01)"
+    },
+    {
+      "metric": "illusion_gap",
+      "metric_label": "能力错觉指数",
+      "comparison": "GPT Tutor vs Control",
+      "mean_a": 0.0581,
+      "mean_b": -0.1183,
+      "diff": 0.1764,
+      "ci_low": 0.0745,
+      "ci_high": 0.2783,
+      "t_stat": 3.3964,
+      "t_p": 0.000697,
+      "wilcox_p": 0.000841,
+      "var_test_p": 0.232483,
+      "cohens_d": 0.1571,
+      "significant": "*** (p<0.001)"
+    },
+    {
+      "metric": "illusion_gap",
+      "metric_label": "能力错觉指数",
+      "comparison": "GPT Tutor vs GPT Base",
+      "mean_a": 0.0581,
+      "mean_b": 0.0392,
+      "diff": 0.0189,
+      "ci_low": -0.0879,
+      "ci_high": 0.1258,
+      "t_stat": 0.3479,
+      "t_p": 0.727979,
+      "wilcox_p": 0.988552,
+      "var_test_p": 0.030544,
+      "cohens_d": 0.0171,
+      "significant": "不显著"
+    }
+  ],
+  "high_risk_prop_tests": [
+    {
+      "comparison": "GPT Base vs Control",
+      "rate_a_pct": 56.44,
+      "rate_b_pct": 53.07,
+      "diff_pp": 3.38,
+      "chi2_stat": 2.1669,
+      "p_value": 0.141009
+    },
+    {
+      "comparison": "GPT Tutor vs Control",
+      "rate_a_pct": 54.17,
+      "rate_b_pct": 53.07,
+      "diff_pp": 1.1,
+      "chi2_stat": 0.2499,
+      "p_value": 0.617117
+    },
+    {
+      "comparison": "GPT Tutor vs GPT Base",
+      "rate_a_pct": 54.17,
+      "rate_b_pct": 56.44,
+      "diff_pp": -2.28,
+      "chi2_stat": 0.9491,
+      "p_value": 0.329944
+    }
+  ],
+  "anova_results": {
+    "oneway_part2": {
+      "title": "单因素 ANOVA：AI 分组 → Part 2 辅助练习得分",
+      "table": [
+        {
+          "term": "arm_code",
+          "df": 2,
+          "sum_sq": 76.1339,
+          "mean_sq": 38.0669,
+          "f_value": 462.5724,
+          "p_value": 0
+        },
+        {
+          "term": "Residuals",
+          "df": 2895,
+          "sum_sq": 238.2412,
+          "mean_sq": 0.0823,
+          "f_value": null,
+          "p_value": null
+        }
+      ],
+      "tukey": [
+        {
+          "pair": "vanilla-control",
+          "diff": 0.1899,
+          "lwr": 0.1589,
+          "upr": 0.2209,
+          "p_adj": 0
+        },
+        {
+          "pair": "augmented-control",
+          "diff": 0.3848,
+          "lwr": 0.3551,
+          "upr": 0.4145,
+          "p_adj": 0
+        },
+        {
+          "pair": "augmented-vanilla",
+          "diff": 0.195,
+          "lwr": 0.1633,
+          "upr": 0.2266,
+          "p_adj": 0
+        }
+      ],
+      "kruskal_chi2": 697.1769,
+      "kruskal_p": 0
+    },
+    "oneway_part3": {
+      "title": "单因素 ANOVA：AI 分组 → Part 3 独立考试得分",
+      "table": [
+        {
+          "term": "arm_code",
+          "df": 2,
+          "sum_sq": 0.6163,
+          "mean_sq": 0.3081,
+          "f_value": 4.3449,
+          "p_value": 0.013057
+        },
+        {
+          "term": "Residuals",
+          "df": 2895,
+          "sum_sq": 205.3173,
+          "mean_sq": 0.0709,
+          "f_value": null,
+          "p_value": null
+        }
+      ],
+      "tukey": [
+        {
+          "pair": "vanilla-control",
+          "diff": -0.0345,
+          "lwr": -0.0633,
+          "upr": -0.0058,
+          "p_adj": 0.013642
+        },
+        {
+          "pair": "augmented-control",
+          "diff": -0.006,
+          "lwr": -0.0335,
+          "upr": 0.0216,
+          "p_adj": 0.868093
+        },
+        {
+          "pair": "augmented-vanilla",
+          "diff": 0.0286,
+          "lwr": -0.0008,
+          "upr": 0.0579,
+          "p_adj": 0.058367
+        }
+      ],
+      "levene_F": 19.5072,
+      "levene_p": 0,
+      "kruskal_chi2": 2.9648,
+      "kruskal_p": 0.22709
+    },
+    "oneway_crutch_gap": {
+      "title": "单因素 ANOVA：AI 分组 → AI 拐杖落差 (Part2 - Part3)",
+      "table": [
+        {
+          "term": "arm_code",
+          "df": 2,
+          "sum_sq": 79.3327,
+          "mean_sq": 39.6663,
+          "f_value": 429.5981,
+          "p_value": 0
+        },
+        {
+          "term": "Residuals",
+          "df": 2895,
+          "sum_sq": 267.3057,
+          "mean_sq": 0.0923,
+          "f_value": null,
+          "p_value": null
+        }
+      ],
+      "tukey": [
+        {
+          "pair": "vanilla-control",
+          "diff": 0.2244,
+          "lwr": 0.1916,
+          "upr": 0.2572,
+          "p_adj": 0
+        },
+        {
+          "pair": "augmented-control",
+          "diff": 0.3908,
+          "lwr": 0.3593,
+          "upr": 0.4222,
+          "p_adj": 0
+        },
+        {
+          "pair": "augmented-vanilla",
+          "diff": 0.1664,
+          "lwr": 0.1329,
+          "upr": 0.1999,
+          "p_adj": 0
+        }
+      ]
+    },
+    "twoway_arm_gpa_part3": {
+      "title": "双因素 ANOVA（含交互）：AI 分组 × GPA基础层次 → Part 3 独立考试得分",
+      "table": [
+        {
+          "term": "arm_code",
+          "df": 2,
+          "sum_sq": 0.6163,
+          "mean_sq": 0.3081,
+          "f_value": 5.4099,
+          "p_value": 0.004518
+        },
+        {
+          "term": "gpa_tier",
+          "df": 2,
+          "sum_sq": 40.3205,
+          "mean_sq": 20.1602,
+          "f_value": 353.9347,
+          "p_value": 0
+        },
+        {
+          "term": "arm_code:gpa_tier",
+          "df": 4,
+          "sum_sq": 0.4385,
+          "mean_sq": 0.1096,
+          "f_value": 1.9245,
+          "p_value": 0.103595
+        },
+        {
+          "term": "Residuals",
+          "df": 2889,
+          "sum_sq": 164.5584,
+          "mean_sq": 0.057,
+          "f_value": null,
+          "p_value": null
+        }
+      ]
+    },
+    "twoway_arm_gpa_crutch": {
+      "title": "双因素 ANOVA（含交互）：AI 分组 × GPA基础层次 → AI 拐杖落差",
+      "table": [
+        {
+          "term": "arm_code",
+          "df": 2,
+          "sum_sq": 79.3327,
+          "mean_sq": 39.6663,
+          "f_value": 441.1861,
+          "p_value": 0
+        },
+        {
+          "term": "gpa_tier",
+          "df": 2,
+          "sum_sq": 5.9229,
+          "mean_sq": 2.9614,
+          "f_value": 32.9384,
+          "p_value": 0
+        },
+        {
+          "term": "arm_code:gpa_tier",
+          "df": 4,
+          "sum_sq": 1.6375,
+          "mean_sq": 0.4094,
+          "f_value": 4.5533,
+          "p_value": 0.001147
+        },
+        {
+          "term": "Residuals",
+          "df": 2889,
+          "sum_sq": 259.7453,
+          "mean_sq": 0.0899,
+          "f_value": null,
+          "p_value": null
+        }
+      ]
+    },
+    "twoway_arm_honors": {
+      "title": "双因素 ANOVA（含交互，全样本）：AI 分组 × 是否重点班 → Part 3 独立考试得分",
+      "table": [
+        {
+          "term": "arm_code",
+          "df": 2,
+          "sum_sq": 0.1021,
+          "mean_sq": 0.0511,
+          "f_value": 0.7383,
+          "p_value": 0.477999
+        },
+        {
+          "term": "Honors_f",
+          "df": 1,
+          "sum_sq": 36.3744,
+          "mean_sq": 36.3744,
+          "f_value": 525.8264,
+          "p_value": 0
+        },
+        {
+          "term": "arm_code:Honors_f",
+          "df": 2,
+          "sum_sq": 0.0115,
+          "mean_sq": 0.0058,
+          "f_value": 0.0833,
+          "p_value": 0.920115
+        },
+        {
+          "term": "Residuals",
+          "df": 3248,
+          "sum_sq": 224.6827,
+          "mean_sq": 0.0692,
+          "f_value": null,
+          "p_value": null
+        }
+      ]
+    },
+    "twoway_arm_gender": {
+      "title": "双因素 ANOVA（含交互）：AI 分组 × 性别 → Part 3 独立考试得分",
+      "table": [
+        {
+          "term": "arm_code",
+          "df": 2,
+          "sum_sq": 0.6163,
+          "mean_sq": 0.3081,
+          "f_value": 4.3735,
+          "p_value": 0.01269
+        },
+        {
+          "term": "female_f",
+          "df": 1,
+          "sum_sq": 1.4148,
+          "mean_sq": 1.4148,
+          "f_value": 20.0807,
+          "p_value": 8e-06
+        },
+        {
+          "term": "arm_code:female_f",
+          "df": 2,
+          "sum_sq": 0.1389,
+          "mean_sq": 0.0694,
+          "f_value": 0.9854,
+          "p_value": 0.373418
+        },
+        {
+          "term": "Residuals",
+          "df": 2892,
+          "sum_sq": 203.7636,
+          "mean_sq": 0.0705,
+          "f_value": null,
+          "p_value": null
+        }
+      ]
+    }
+  },
+  "correlation": {
+    "variables": ["Part3Tot", "Part2Tot", "crutch_gap", "gpa_prev_imp", "perceived_learning", "perceived_performance", "illusion_gap", "weekday_study_win", "weekend_study_win", "math_hw_completion", "class_enjoyment", "education_parent", "chatgpt_use"],
+    "labels": ["独立考试分(Part3)", "辅助练习分(Part2)", "拐杖落差(Gap)", "既往GPA", "自评收获(Q1)", "自评表现(Q2)", "能力错觉指数", "工作日学习时长", "周末学习时长", "数学作业完成度", "课堂喜爱度", "家长学历", "既往ChatGPT使用"],
+    "pearson_r": [
+      [1, 0.3413, -0.4458, 0.4564, 0.2535, 0.3872, -0.5552, 0.0226, 0.0152, 0.2542, 0.0995, 0.1016, -0.0434],
+      [0.3413, 1, 0.6893, 0.2116, 0.1618, 0.2976, -0.0481, 0.0436, -0.016, 0.1207, 0.0504, 0.0443, 0.0033],
+      [-0.4458, 0.6893, 1, -0.1503, -0.0417, -0.0162, 0.3858, 0.0242, -0.0269, -0.081, -0.0288, -0.0361, 0.0365],
+      [0.4564, 0.2116, -0.1503, 1, 0.1213, 0.2025, -0.2332, 0.0793, 0.0844, 0.3152, 0.1144, 0.1933, -0.062],
+      [0.2535, 0.1618, -0.0417, 0.1213, 1, 0.5929, 0.307, 0.0608, 0.0286, 0.1862, 0.1225, 0.011, 0.037],
+      [0.3872, 0.2976, -0.0162, 0.2025, 0.5929, 1, 0.5519, 0.0606, 0.0222, 0.2256, 0.1206, -0.0051, 0.0219],
+      [-0.5552, -0.0481, 0.3858, -0.2332, 0.307, 0.5519, 1, 0.0413, 0.0159, -0.0295, 0.0153, -0.0878, 0.0604],
+      [0.0226, 0.0436, 0.0242, 0.0793, 0.0608, 0.0606, 0.0413, 1, 0.6107, 0.1482, 0.2055, -0.0284, 0.0102],
+      [0.0152, -0.016, -0.0269, 0.0844, 0.0286, 0.0222, 0.0159, 0.6107, 1, 0.0874, 0.1439, -0.0005, -0.0071],
+      [0.2542, 0.1207, -0.081, 0.3152, 0.1862, 0.2256, -0.0295, 0.1482, 0.0874, 1, 0.2042, 0.1209, 0.0271],
+      [0.0995, 0.0504, -0.0288, 0.1144, 0.1225, 0.1206, 0.0153, 0.2055, 0.1439, 0.2042, 1, -0.031, -0.0675],
+      [0.1016, 0.0443, -0.0361, 0.1933, 0.011, -0.0051, -0.0878, -0.0284, -0.0005, 0.1209, -0.031, 1, -0.0085],
+      [-0.0434, 0.0033, 0.0365, -0.062, 0.037, 0.0219, 0.0604, 0.0102, -0.0071, 0.0271, -0.0675, -0.0085, 1]
+    ],
+    "pearson_p": [
+      [0, 0, 0, 0, 0, 0, 0, 0.224476, 0.414121, 0, 0, 0, 0.019577],
+      [0, 0, 0, 0, 0, 0, 0.013481, 0.018807, 0.390039, 0, 0.006701, 0.01718, 0.860273],
+      [0, 0, 0, 0, 0.031635, 0.404626, 0, 0.193493, 0.14756, 0.000013, 0.121704, 0.051808, 0.049217],
+      [0, 0, 0, 0, 0, 0, 0, 0.000019, 5e-06, 0, 0, 0, 0.000835],
+      [0, 0, 0.031635, 0, 0, 0, 0, 0.001746, 0.140797, 0, 0, 0.572119, 0.056621],
+      [0, 0, 0.404626, 0, 0, 0, 0, 0.00184, 0.253637, 0, 0, 0.794531, 0.26112],
+      [0, 0.013481, 0, 0, 0, 0, 0, 0.034012, 0.412838, 0.130178, 0.431812, 6e-06, 0.00191],
+      [0.224476, 0.018807, 0.193493, 0.000019, 0.001746, 0.00184, 0.034012, 0, 0, 0, 0, 0.126237, 0.584086],
+      [0.414121, 0.390039, 0.14756, 5e-06, 0.140797, 0.253637, 0.412838, 0, 0, 2e-06, 0, 0.976858, 0.704072],
+      [0, 0, 0.000013, 0, 0, 0, 0.130178, 0, 2e-06, 0, 0, 0, 0.144974],
+      [0, 0.006701, 0.121704, 0, 0, 0, 0.431812, 0, 0, 0, 0, 0.095585, 0.000276],
+      [0, 0.01718, 0.051808, 0, 0.572119, 0.794531, 6e-06, 0.126237, 0.976858, 0, 0.095585, 0, 0.649157],
+      [0.019577, 0.860273, 0.049217, 0.000835, 0.056621, 0.26112, 0.00191, 0.584086, 0.704072, 0.144974, 0.000276, 0.649157, 0]
+    ],
+    "spearman_r": [
+      [1, 0.3288, -0.4141, 0.4871, 0.2695, 0.3902, -0.5418, 0.0386, 0.0413, 0.2643, 0.1318, 0.0846, -0.0314],
+      [0.3288, 1, 0.682, 0.2249, 0.1661, 0.302, -0.0445, 0.0552, -0.0016, 0.1171, 0.0523, 0.0277, 0.0119],
+      [-0.4141, 0.682, 1, -0.1345, -0.0436, -0.0135, 0.3813, 0.0183, -0.0352, -0.0844, -0.0302, -0.0377, 0.0444],
+      [0.4871, 0.2249, -0.1345, 1, 0.1365, 0.2337, -0.2285, 0.088, 0.0987, 0.3049, 0.1304, 0.1364, -0.0432],
+      [0.2695, 0.1661, -0.0436, 0.1365, 1, 0.5858, 0.2707, 0.0576, 0.0456, 0.1737, 0.136, 0.0325, 0.0291],
+      [0.3902, 0.302, -0.0135, 0.2337, 0.5858, 1, 0.5036, 0.0548, 0.0296, 0.2202, 0.1297, 0.009, 0.0204],
+      [-0.5418, -0.0445, 0.3813, -0.2285, 0.2707, 0.5036, 1, 0.0195, -0.0008, -0.0363, 0.0063, -0.0559, 0.0543],
+      [0.0386, 0.0552, 0.0183, 0.088, 0.0576, 0.0548, 0.0195, 1, 0.6476, 0.1594, 0.2651, -0.0231, -0.0144],
+      [0.0413, -0.0016, -0.0352, 0.0987, 0.0456, 0.0296, -0.0008, 0.6476, 1, 0.1208, 0.1961, 0.0273, -0.0254],
+      [0.2643, 0.1171, -0.0844, 0.3049, 0.1737, 0.2202, -0.0363, 0.1594, 0.1208, 1, 0.2102, 0.1195, 0.0097],
+      [0.1318, 0.0523, -0.0302, 0.1304, 0.136, 0.1297, 0.0063, 0.2651, 0.1961, 0.2102, 1, -0.0152, -0.0614],
+      [0.0846, 0.0277, -0.0377, 0.1364, 0.0325, 0.009, -0.0559, -0.0231, 0.0273, 0.1195, -0.0152, 1, -0.0227],
+      [-0.0314, 0.0119, 0.0444, -0.0432, 0.0291, 0.0204, 0.0543, -0.0144, -0.0254, 0.0097, -0.0614, -0.0227, 1]
+    ],
+    "spearman_p": [
+      [0, 0, 0, 0, 0, 0, 0, 0.037608, 0.026283, 0, 0, 5e-06, 0.091216],
+      [0, 0, 0, 0, 0, 0, 0.022339, 0.002946, 0.930799, 0, 0.004834, 0.136621, 0.520463],
+      [0, 0, 0, 0, 0.024821, 0.487476, 0, 0.323825, 0.057786, 5e-06, 0.104043, 0.042449, 0.016842],
+      [0, 0, 0, 0, 0, 0, 0, 2e-06, 0, 0, 0, 0, 0.019978],
+      [0, 0, 0.024821, 0, 0, 0, 0, 0.00301, 0.018909, 0, 0, 0.094437, 0.133824],
+      [0, 0, 0.487476, 0, 0, 0, 0, 0.004809, 0.128805, 0, 0, 0.642059, 0.294433],
+      [0, 0.022339, 0, 0, 0, 0, 0, 0.317508, 0.969003, 0.062059, 0.744663, 0.004046, 0.005212],
+      [0.037608, 0.002946, 0.323825, 2e-06, 0.00301, 0.004809, 0.317508, 0, 0, 0, 0, 0.213598, 0.439708],
+      [0.026283, 0.930799, 0.057786, 0, 0.018909, 0.128805, 0.969003, 0, 0, 0, 0, 0.142394, 0.171428],
+      [0, 0, 5e-06, 0, 0, 0, 0.062059, 0, 0, 0, 0, 0, 0.603383],
+      [0, 0.004834, 0.104043, 0, 0, 0, 0.744663, 0, 0, 0, 0, 0.414358, 0.000941],
+      [5e-06, 0.136621, 0.042449, 0, 0.094437, 0.642059, 0.004046, 0.213598, 0.142394, 0, 0.414358, 0, 0.222595],
+      [0.091216, 0.520463, 0.016842, 0.019978, 0.133824, 0.294433, 0.005212, 0.439708, 0.171428, 0.603383, 0.000941, 0.222595, 0]
+    ],
+    "target_part3_ranking": [
+      {
+        "variable": "Part2Tot",
+        "label": "辅助练习分(Part2)",
+        "pearson_r": 0.3413,
+        "pearson_p": 0,
+        "spearman_rho": 0.3288,
+        "spearman_p": 0
+      },
+      {
+        "variable": "crutch_gap",
+        "label": "拐杖落差(Gap)",
+        "pearson_r": -0.4458,
+        "pearson_p": 0,
+        "spearman_rho": -0.4141,
+        "spearman_p": 0
+      },
+      {
+        "variable": "gpa_prev_imp",
+        "label": "既往GPA",
+        "pearson_r": 0.4564,
+        "pearson_p": 0,
+        "spearman_rho": 0.4871,
+        "spearman_p": 0
+      },
+      {
+        "variable": "perceived_learning",
+        "label": "自评收获(Q1)",
+        "pearson_r": 0.2535,
+        "pearson_p": 0,
+        "spearman_rho": 0.2695,
+        "spearman_p": 0
+      },
+      {
+        "variable": "perceived_performance",
+        "label": "自评表现(Q2)",
+        "pearson_r": 0.3872,
+        "pearson_p": 0,
+        "spearman_rho": 0.3902,
+        "spearman_p": 0
+      },
+      {
+        "variable": "illusion_gap",
+        "label": "能力错觉指数",
+        "pearson_r": -0.5552,
+        "pearson_p": 0,
+        "spearman_rho": -0.5418,
+        "spearman_p": 0
+      },
+      {
+        "variable": "weekday_study_win",
+        "label": "工作日学习时长",
+        "pearson_r": 0.0226,
+        "pearson_p": 0.224476,
+        "spearman_rho": 0.0386,
+        "spearman_p": 0.037608
+      },
+      {
+        "variable": "weekend_study_win",
+        "label": "周末学习时长",
+        "pearson_r": 0.0152,
+        "pearson_p": 0.414121,
+        "spearman_rho": 0.0413,
+        "spearman_p": 0.026283
+      },
+      {
+        "variable": "math_hw_completion",
+        "label": "数学作业完成度",
+        "pearson_r": 0.2542,
+        "pearson_p": 0,
+        "spearman_rho": 0.2643,
+        "spearman_p": 0
+      },
+      {
+        "variable": "class_enjoyment",
+        "label": "课堂喜爱度",
+        "pearson_r": 0.0995,
+        "pearson_p": 0,
+        "spearman_rho": 0.1318,
+        "spearman_p": 0
+      },
+      {
+        "variable": "education_parent",
+        "label": "家长学历",
+        "pearson_r": 0.1016,
+        "pearson_p": 0,
+        "spearman_rho": 0.0846,
+        "spearman_p": 5e-06
+      },
+      {
+        "variable": "chatgpt_use",
+        "label": "既往ChatGPT使用",
+        "pearson_r": -0.0434,
+        "pearson_p": 0.019577,
+        "spearman_rho": -0.0314,
+        "spearman_p": 0.091216
+      }
+    ]
+  }
+}
